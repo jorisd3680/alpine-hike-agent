@@ -1,0 +1,58 @@
+name: Instagram agent
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # elk kwartier (GitHub kan een paar minuten later starten)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-agent
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Agent draaien
+        run: python -m agent.main tick
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          # Optionele instellingen (Settings > Secrets and variables > Actions > Variables)
+          POST_HOURS: ${{ vars.POST_HOURS }}
+          GENERATE_HOURS: ${{ vars.GENERATE_HOURS }}
+          DRAFT_BUFFER: ${{ vars.DRAFT_BUFFER }}
+          MAX_HASHTAGS: ${{ vars.MAX_HASHTAGS }}
+          PREFER_OWN_PHOTOS: ${{ vars.PREFER_OWN_PHOTOS }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          IG_GRAPH_VERSION: ${{ vars.IG_GRAPH_VERSION }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+
+      - name: Toestand opslaan
+        if: always()
+        run: |
+          git config user.name "alpine-hike-agent"
+          git config user.email "alpine-hike-agent@users.noreply.github.com"
+          git add data media
+          if git diff --cached --quiet; then echo "Niets gewijzigd"; exit 0; fi
+          git commit -m "agent: update state"
+          git pull --rebase
+          git push
