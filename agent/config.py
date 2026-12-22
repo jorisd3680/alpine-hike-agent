@@ -1,0 +1,51 @@
+"""Instellingen. Alles is aan te passen via environment variables
+(GitHub: Settings > Secrets and variables > Actions)."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+STATE_FILE = DATA_DIR / "state.json"
+HIKES_FILE = ROOT / "agent" / "hikes.json"
+PHOTOS_DIR = ROOT / "photos"   # eigen foto's: photos/<hike-id>/*.jpg
+MEDIA_DIR = ROOT / "media"     # bijgesneden eigen foto's die Instagram ophaalt
+
+
+def env(name, default=None):
+    value = os.environ.get(name)
+    return value if value not in (None, "") else default
+
+
+def secret(name):
+    value = env(name)
+    if not value and not DRY_RUN:
+        raise RuntimeError(f"Ontbrekende secret: {name}")
+    return value or f"dry-{name.lower()}"
+
+
+DRY_RUN = env("DRY_RUN", "0") == "1"
+
+TIMEZONE = env("TIMEZONE", "Europe/Brussels")
+# Uren (lokale tijd) waarop goedgekeurde posts geplaatst worden.
+POST_HOURS = [int(h) for h in env("POST_HOURS", "8,19").split(",")]
+# Uren waarin nieuwe concepten gemaakt en naar Telegram gestuurd mogen worden.
+GENERATE_FROM, GENERATE_TO = (int(h) for h in env("GENERATE_HOURS", "9-21").split("-"))
+# Hoeveel concepten (wachtend + goedgekeurd) er klaar moeten staan.
+DRAFT_BUFFER = int(env("DRAFT_BUFFER", "3"))
+# Instagram staat sinds eind 2025 maximaal 5 hashtags per post toe.
+MAX_HASHTAGS = int(env("MAX_HASHTAGS", "5"))
+PREFER_OWN_PHOTOS = env("PREFER_OWN_PHOTOS", "true").lower() == "true"
+
+CLAUDE_MODEL = env("CLAUDE_MODEL", "claude-sonnet-5-5")
+# Unified Login (nieuwe apps): graph.facebook.com. Oude Instagram Login-apps: graph.instagram.com
+IG_API_HOST = env("IG_API_HOST", "graph.facebook.com")
+IG_GRAPH_VERSION = env("IG_GRAPH_VERSION", "v26.0")
+
+# Publieke basis-URL waar Instagram de map media/ kan downloaden.
+# Op GitHub Actions wordt die automatisch afgeleid van de (publieke) repo.
+_repo = env("GITHUB_REPOSITORY")
+_branch = env("GITHUB_REF_NAME", "main")
+PUBLIC_MEDIA_BASE_URL = env(
+    "PUBLIC_MEDIA_BASE_URL",
+    f"https://raw.githubusercontent.com/{_repo}/{_branch}" if _repo else None,
+)
