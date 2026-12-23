@@ -39,7 +39,11 @@ def create_draft(state, exclude_hikes=()):
         if len(exclude_hikes) < 5 and photos.pexels_enabled():
             return create_draft(state, tuple(exclude_hikes) + (hike["id"],))
         raise RuntimeError("Geen foto gevonden voor meerdere hikes.")
-    text = captions.generate(hike, state["recent_hooks"], own_photo=photo["source"] == "own")
+    try:
+        text = captions.generate(hike, state["recent_hooks"], own_photo=photo["source"] == "own")
+    except Exception:
+        _delete_media(photo)  # geen losse foto achterlaten
+        raise
     draft = {
         "id": draft_id, "hike_id": hike["id"], "status": "pending",
         "created": st.now_iso(), "tried_pexels": [], "failures": 0,
@@ -174,6 +178,12 @@ def maybe_generate(state):
             if state.get("no_photos_notified") != today:  # hooguit één melding per dag
                 state["no_photos_notified"] = today
                 telegram.send_text(f"📷 {exc}")
+        except Exception as exc:  # noqa: BLE001
+            traceback.print_exc()
+            slot = local_now().strftime("%Y-%m-%d") + str(local_now().hour // 3)
+            if state.get("generate_error_notified") != slot:  # hooguit één melding per 3 uur
+                state["generate_error_notified"] = slot
+                telegram.send_text(f"⚠️ Nieuw concept maken mislukt, ik probeer het later opnieuw:\n{exc}"[:1000])
 
 
 # ---------------- Telegram-input ----------------
