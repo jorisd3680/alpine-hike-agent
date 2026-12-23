@@ -68,3 +68,8 @@ REEL_AUDIO = env("REEL_AUDIO", "mute").lower()
 REEL_MUSIC = env("REEL_MUSIC", "on").lower()
 # Volume van die muziek (1.0 = origineel).
 REEL_MUSIC_VOLUME = float(env("REEL_MUSIC_VOLUME", "0.8"))
+# Foto's van jullie zelf (lijst in photos/met-ons.txt):
+# hoe vaak een gewone post zo'n foto mag zijn (0.25 = ongeveer 1 op 4) ...
+PEOPLE_SHARE = float(env("PEOPLE_SHARE", "0.25"))
+# ... en hoeveel er hooguit in één diashow-Reel mogen.
+REEL_MAX_PEOPLE = int(env("REEL_MAX_PEOPLE", "1"))

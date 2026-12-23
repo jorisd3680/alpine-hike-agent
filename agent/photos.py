@@ -71,13 +71,40 @@ def own_photo_files(hike_id):
 
 # ---------- eigen foto's ----------
 
+def people_photos():
+    """Foto's waarop jullie zelf te zien zijn, uit photos/met-ons.txt (pad per regel,
+    t.o.v. de map photos/). Geeft een set met paden zoals 'photos/<map>/<foto>.jpg'."""
+    path = config.PHOTOS_DIR / "met-ons.txt"
+    if not path.exists():
+        return set()
+    out = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip().replace("\\", "/")
+        if line and not line.startswith("#"):
+            out.add(line if line.startswith("photos/") else "photos/" + line)
+    return out
+
+
+def is_people_photo(path, people=None):
+    people = people_photos() if people is None else people
+    rel = str(path.relative_to(config.ROOT)) if hasattr(path, "relative_to") else str(path)
+    return rel.replace("\\", "/") in people
+
+
 def _own_photo(state, hike, draft_id):
     files = own_photo_files(hike["id"])
     rel = [str(p.relative_to(config.ROOT)) for p in files]
     unused = [p for p, r in zip(files, rel) if r not in state["used_own_photos"]]
     if not unused:
         return None
-    src = random.choice(unused)
+    people = people_photos()
+    landscape = [p for p in unused if not is_people_photo(p, people)]
+    with_us = [p for p in unused if is_people_photo(p, people)]
+    # Meestal een landschapsfoto; jullie zelf af en toe (PEOPLE_SHARE, standaard 1 op 4).
+    if with_us and (not landscape or random.random() < config.PEOPLE_SHARE):
+        src = random.choice(with_us)
+    else:
+        src = random.choice(landscape)
     from PIL import Image
     with Image.open(src) as img:
         out = _save_for_instagram(img, draft_id)

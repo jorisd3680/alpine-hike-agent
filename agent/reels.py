@@ -61,8 +61,12 @@ def can_make(state, hike):
     from .photos import own_photo_files
     if unused_videos(state, hike):
         return True
-    return (len(own_photo_files(hike["id"])) >= config.REEL_MIN_PHOTOS
-            and hike["id"] not in state.setdefault("used_slide_reels", []))
+    from .photos import is_people_photo, people_photos
+    people = people_photos()
+    files = own_photo_files(hike["id"])
+    landscape = [p for p in files if not is_people_photo(p, people)]
+    enough = len(landscape) + min(len(files) - len(landscape), 1) >= config.REEL_MIN_PHOTOS
+    return enough and hike["id"] not in state.setdefault("used_slide_reels", [])
 
 
 def music_files():
@@ -101,14 +105,23 @@ def _choose_files(state, hike, tried=()):
     if videos:
         src = random.choice(videos)
         return {"type": "video", "files": [_rel(src)]}
+    from .photos import is_people_photo, people_photos
     photos = own_photo_files(hike["id"])
-    if len(photos) >= config.REEL_MIN_PHOTOS:
-        n = min(len(photos), random.randint(5, 7))
-        picks = random.sample(photos, n)
-        recipe = {"type": "slides", "files": sorted(_rel(p) for p in picks)}
-        random.shuffle(recipe["files"])
-        if recipe["files"] != list(tried):
-            return recipe
+    people = people_photos()
+    landscape = [p for p in photos if not is_people_photo(p, people)]
+    with_us = [p for p in photos if is_people_photo(p, people)]
+    if len(landscape) + min(len(with_us), 1) < config.REEL_MIN_PHOTOS:
+        return None
+    # Vooral landschap; hooguit REEL_MAX_PEOPLE foto('s) van jullie, nooit als eerste beeld.
+    n_us = min(len(with_us), config.REEL_MAX_PEOPLE)
+    n_land = min(len(landscape), random.randint(5, 7) - n_us)
+    picks = random.sample(landscape, n_land)
+    random.shuffle(picks)
+    for p in random.sample(with_us, n_us):
+        picks.insert(random.randint(1, len(picks)), p)
+    recipe = {"type": "slides", "files": [_rel(p) for p in picks]}
+    if recipe["files"] != list(tried):
+        return recipe
     return None
 
 
