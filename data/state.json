@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325649,
+  "telegram_offset": 392325651,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -58,22 +58,54 @@
         10,
         11
       ]
+    },
+    "20261223-ac02cd": {
+      "id": "20261223-ac02cd",
+      "hike_id": "seebensee-drachensee",
+      "status": "pending",
+      "created": "2026-12-23T10:19:55+00:00",
+      "tried_pexels": [
+        "File:Seebensee Alm with Seebensee, sheeps and Zugspitze.jpg"
+      ],
+      "failures": 0,
+      "source": "wikimedia",
+      "ref": "File:Seebensee Alm with Seebensee, sheeps and Zugspitze.jpg",
+      "local_image": "media/20261223-ac02cd.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261223-ac02cd.jpg",
+      "credit": "Stefan Kasberger, CC BY-SA 4.0, via Wikimedia Commons (bijgesneden)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Seebensee_Alm_with_Seebensee,_sheeps_and_Zugspitze.jpg",
+      "caption_en": "Let's daydream about Tyrolean lakes while winter does its thing.\n\nSeebensee and Drachensee near Ehrwald make a lovely moderate hike. The Seebensee comes with views of the Zugspitze massif, and the Coburger Hütte sits above the Drachensee, a hut to look forward to along the way. 🏔️\n\nThe best season is June to October, so this one is for saving now and lacing up later. Practical tip: there's a cable car option from Ehrwald, handy if you'd like an easier start to your day. Check current conditions before you head out once the season comes around.\n\nWho are you planning to share this one with? Save it for your summer list 📌",
+      "caption_nl": "Dromen van bergmeren terwijl het winter is? Dan is dit iets voor jouw lijstje: de Seebensee en de Drachensee bij Ehrwald in Tirol. De Seebensee heeft uitzicht op het Zugspitzmassief en boven de Drachensee ligt de Coburger Hütte. Een wandeling van gemiddeld niveau, het mooist van juni tot oktober. Handig: vanuit Ehrwald kun je ook een kabelbaan nemen. Bewaar deze alvast voor je zomerplannen 📌 Met wie ga jij hier heen? 🏔️",
+      "hashtags": [
+        "hiking",
+        "Tyrol",
+        "Ehrwald",
+        "Austria",
+        "Seebensee"
+      ],
+      "telegram_messages": [
+        13,
+        14
+      ]
     }
   },
   "used_hikes": [
     "luenersee",
-    "five-lakes-zermatt"
+    "five-lakes-zermatt",
+    "seebensee-drachensee"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [],
   "recent_hooks": [
     "Save this one for summer: a lake that looks painted. 🏔️",
-    "Five lakes, one Matterhorn: start planning your summer now."
+    "Five lakes, one Matterhorn: start planning your summer now.",
+    "Let's daydream about Tyrolean lakes while winter does its thing."
   ],
   "last_publish_slot": null,
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
-    "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg"
+    "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg",
+    "File:Seebensee Alm with Seebensee, sheeps and Zugspitze.jpg"
   ]
 }
