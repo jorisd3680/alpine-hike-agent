@@ -1,10 +1,43 @@
 {
   "telegram_offset": 0,
-  "drafts": {},
-  "used_hikes": [],
+  "drafts": {
+    "20261223-c3a822": {
+      "id": "20261223-c3a822",
+      "hike_id": "luenersee",
+      "status": "pending",
+      "created": "2026-12-23T10:06:50+00:00",
+      "tried_pexels": [
+        "File:Vandans Lünersee Vogelperspektive W.jpg"
+      ],
+      "failures": 0,
+      "source": "wikimedia",
+      "ref": "File:Vandans Lünersee Vogelperspektive W.jpg",
+      "local_image": "media/20261223-c3a822.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261223-c3a822.jpg",
+      "credit": "Herbert Heim, CC BY-SA 4.0, via Wikimedia Commons (bijgesneden)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Vandans_L%C3%BCnersee_Vogelperspektive_W.jpg",
+      "caption_en": "Save this one for summer: a lake that looks painted. 🏔️\n\nThe Lünersee in Brandnertal, Vorarlberg, is a deep-blue mountain lake lying right below the Schesaplana. It's December now, so this is one for the planning list rather than the weekend bag.\n\nThe good news: getting there is gentle. A cable car lifts you up from the valley, and an easy loop leads you around the water, with plenty of time to stop, snack and take photos from every side.\n\nPractical tip: the best season is June to October, so aim for those months. Check the cable car's operating times and the current trail conditions before you go, since we can't promise what you'll find on the day.\n\nPerfect for a relaxed summer day with friends, family or just your camera. ☀️\n\nWho would you take along? Tag them and save this post for your Alps summer plans.",
+      "caption_nl": "Bewaar deze voor de zomer: een bergmeer als een schilderij. 🏔️\n\nHet Lünersee in het Brandnertal (Vorarlberg) ligt diepblauw onder de Schesaplana. Je komt er gemakkelijk: met de kabelbaan vanuit het dal, daarna wandel je een makkelijke rondwandeling om het meer. Het beste seizoen is juni tot oktober. Check vooraf de actuele omstandigheden en de dienstregeling van de kabelbaan. Met wie ga jij? Tag diegene en bewaar de post voor later. ☀️",
+      "hashtags": [
+        "hiking",
+        "Lünersee",
+        "Vorarlberg",
+        "Brandnertal",
+        "Austria"
+      ]
+    }
+  },
+  "used_hikes": [
+    "luenersee"
+  ],
   "used_pexels_ids": [],
   "used_own_photos": [],
-  "recent_hooks": [],
+  "recent_hooks": [
+    "Save this one for summer: a lake that looks painted. 🏔️"
+  ],
   "last_publish_slot": null,
-  "no_photos_notified": "2026-12-23"
+  "no_photos_notified": "2026-12-23",
+  "used_wikimedia": [
+    "File:Vandans Lünersee Vogelperspektive W.jpg"
+  ]
 }
