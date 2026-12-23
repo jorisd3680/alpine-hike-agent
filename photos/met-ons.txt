@@ -1,0 +1,34 @@
+# Foto's waarop wij zelf duidelijk te zien zijn.
+# De agent gebruikt er hooguit 1 per Reel (nooit als eerste beeld) en kiest
+# ze voor gewone posts minder vaak dan landschapsfoto's.
+# Eén foto per regel, zoals hieronder. Regels met # worden overgeslagen.
+alpstein-graat/20250701_104937.jpg
+alpstein-graat/20250701_104945.jpg
+berglistueber/20250706_102809.jpg
+blindsee/20250411_111746.jpg
+blindsee/20250411_111944.jpg
+gelmersee/20240708_104137.jpg
+giessbachfaelle/20240706_105024.jpg
+giessbachfaelle/20240706_105509.jpg
+joeriseen/20250704_113312.jpg
+joeriseen/20250704_113532.jpg
+joeriseen/20250704_125958.jpg
+limmernsee-muttsee/20250705_103611.jpg
+limmernsee-muttsee/20250705_103615.jpg
+limmernsee-muttsee/20250705_105424.jpg
+limmernsee-muttsee/20250705_110755.jpg
+limmernsee-muttsee/20250705_120555.jpg
+oeschinensee/20240704_094700.jpg
+oeschinensee/20240704_094721.jpg
+oeschinensee/20240704_095443.jpg
+oeschinensee/20240704_100931.jpg
+plansee/20250410_105951.jpg
+plansee/20250410_105957.jpg
+plansee/20250410_110242.jpg
+plansee/20250410_112432.jpg
+saxer-luecke/20240629_145121.jpg
+seelisberg/20241026_093116.jpg
+seelisberg/20241026_095301.jpg
+sigriswil-panoramabruecke/20240707_121247.jpg
+sigriswil-panoramabruecke/20240707_121846.jpg
+stoos-ridge/20240702_121100.jpg
