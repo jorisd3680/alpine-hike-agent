@@ -193,6 +193,8 @@ def maybe_generate(state):
     if len(st.drafts_with(state, "pending", "approved")) < config.DRAFT_BUFFER:
         try:
             create_draft(state)  # max één per run, zodat je niet overspoeld wordt
+        except photos.WikimediaBusy as exc:
+            print(f"{exc}; volgende run opnieuw.")  # tijdelijk, geen melding nodig
         except hikes.NoPhotosLeft as exc:
             today = local_now().strftime("%Y-%m-%d")
             if state.get("no_photos_notified") != today:  # hooguit één melding per dag
