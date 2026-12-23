@@ -111,24 +111,34 @@ def _ask_claude(prompt):
             "caption_nl": "Dit is een testcaption. Bewaar hem!",
             "hashtags": ["hiking", "alps", "#Test Tag", "switzerland", "austria", "extra"],
         }
-    resp = requests.post(
-        "https://api.anthropic.com/v1/messages",
-        headers={
-            "x-api-key": config.secret("ANTHROPIC_API_KEY"),
-            "anthropic-version": "2023-06-01",
-            "content-type": "application/json",
-        },
-        json={
-            "model": config.CLAUDE_MODEL,
-            "max_tokens": 1500,
-            "system": SYSTEM,
-            "messages": [{"role": "user", "content": prompt}],
-        },
-        timeout=120,
-    )
-    resp.raise_for_status()
-    text = "".join(b.get("text", "") for b in resp.json()["content"] if b["type"] == "text")
-    match = re.search(r"\{.*\}", text, re.S)
-    if not match:
-        raise ValueError(f"Geen JSON in antwoord van Claude: {text[:300]}")
-    return json.loads(match.group(0))
+    last_error = None
+    for attempt in range(3):  # bij een afgebroken of onleesbaar antwoord opnieuw proberen
+        resp = requests.post(
+            "https://api.anthropic.com/v1/messages",
+            headers={
+                "x-api-key": config.secret("ANTHROPIC_API_KEY"),
+                "anthropic-version": "2023-06-01",
+                "content-type": "application/json",
+            },
+            json={
+                "model": config.CLAUDE_MODEL,
+                "max_tokens": 4000,
+                "system": SYSTEM,
+                "messages": [{"role": "user", "content": prompt}],
+            },
+            timeout=180,
+        )
+        resp.raise_for_status()
+        body = resp.json()
+        text = "".join(b.get("text", "") for b in body["content"] if b["type"] == "text")
+        match = re.search(r"\{.*\}", text, re.S)
+        try:
+            if not match:
+                raise ValueError("geen JSON")
+            data = json.loads(match.group(0))
+            if data.get("caption_en") and data.get("caption_nl"):
+                return data
+            raise ValueError("caption ontbreekt")
+        except ValueError as exc:
+            last_error = f"{exc} (stop: {body.get('stop_reason')}): {text[:200]}"
+    raise ValueError(f"Claude gaf 3 keer geen bruikbaar antwoord: {last_error}")
