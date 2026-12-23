@@ -11,6 +11,7 @@ import html
 import io
 import random
 import re
+import time
 
 import requests
 
@@ -18,7 +19,8 @@ from . import config
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
 IG_SIZE = (1080, 1350)  # 4:5, krijgt het meeste ruimte in de feed
-USER_AGENT = "AlpineHikeAgent/1.0 (Instagram hiking page; GitHub Actions)"
+USER_AGENT = ("AlpineHikeAgent/1.1 (Instagram hiking page; "
+              "https://github.com/jorisd3680/alpine-hike-agent) python-requests")
 FREE_LICENSES = ("cc0", "cc by", "cc-by", "public domain", "pd")
 
 try:  # iPhone-foto's (HEIC) ondersteunen als pillow-heif geïnstalleerd is
@@ -115,10 +117,17 @@ def _queries(hike):
 
 # ---------- Wikimedia Commons ----------
 
+class WikimediaBusy(RuntimeError):
+    """Wikimedia vraagt om even te wachten (HTTP 429); volgende run opnieuw."""
+
+
 def _wikimedia_photo(state, hike, draft_id, tried):
     exclude = set(state.setdefault("used_wikimedia", [])) | set(tried)
     for query in _queries(hike):
-        for item in _wikimedia_search(query):
+        items = _wikimedia_search(query)
+        if not config.DRY_RUN:
+            time.sleep(1)  # vriendelijk blijven voor Wikimedia
+        for item in items:
             if item["title"] in exclude:
                 continue
             try:
@@ -126,6 +135,8 @@ def _wikimedia_photo(state, hike, draft_id, tried):
                 from PIL import Image
                 with Image.open(io.BytesIO(data)) as img:
                     out = _save_for_instagram(img, draft_id)
+            except WikimediaBusy:
+                raise
             except Exception as exc:  # noqa: BLE001
                 print(f"Wikimedia-foto overgeslagen ({item['title']}): {exc}")
                 continue
@@ -155,11 +166,13 @@ def _wikimedia_search(query):
             "generator": "search", "gsrsearch": f"{query} filetype:bitmap",
             "gsrnamespace": "6", "gsrlimit": "30",
             "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
-            "iiurlwidth": "1600",
+            "iiurlwidth": "1920",  # standaardmaat van Wikimedia
             "iiextmetadatafilter": "Artist|LicenseShortName",
         },
         headers={"User-Agent": USER_AGENT}, timeout=30,
     )
+    if resp.status_code == 429:
+        raise WikimediaBusy("Wikimedia is even druk (te veel aanvragen)")
     resp.raise_for_status()
     pages = resp.json().get("query", {}).get("pages", [])
     if isinstance(pages, dict):
@@ -194,6 +207,8 @@ def _download(url):
         Image.new("RGB", (1600, 1067), (80, 130, 180)).save(buf, "JPEG")
         return buf.getvalue()
     resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=60)
+    if resp.status_code == 429:
+        raise WikimediaBusy("Wikimedia is even druk (te veel aanvragen)")
     resp.raise_for_status()
     return resp.content
 
