@@ -13,6 +13,8 @@ MEDIA_DIR = ROOT / "media"     # bijgesneden eigen foto's die Instagram ophaalt
 
 def env(name, default=None):
     value = os.environ.get(name)
+    if value is not None:
+        value = value.strip()  # meegekopieerde spaties/Enters weghalen
     return value if value not in (None, "") else default
 
 
