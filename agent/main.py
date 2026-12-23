@@ -54,9 +54,11 @@ def create_draft(state, exclude_hikes=()):
 
 
 def _register_photo(state, draft):
+    draft.setdefault("tried_pexels", []).append(draft["ref"])
     if draft["source"] == "pexels":
         state["used_pexels_ids"].append(draft["ref"])
-        draft["tried_pexels"].append(draft["ref"])
+    elif draft["source"] == "wikimedia":
+        state.setdefault("used_wikimedia", []).append(draft["ref"])
     else:
         state["used_own_photos"].append(draft["ref"])
 
@@ -84,12 +86,12 @@ def _delete_media(draft):
 def change_photo(state, draft):
     hike = hikes.by_id(draft["hike_id"])
     new = photos.choose(state, hike, draft["id"] + "b" + str(len(draft["tried_pexels"])),
-                        tried_pexels=draft["tried_pexels"])
+                        tried=draft.get("tried_pexels", []))
     if not new:
         telegram.send_text(f"Geen andere foto gevonden voor {hike['name']}.")
         return
     _delete_media(draft)
-    draft.update({k: None for k in ("credit", "pexels_page", "local_image")})
+    draft.update({k: None for k in ("credit", "pexels_page", "source_page", "local_image")})
     draft.update(new)
     _register_photo(state, draft)
     _retire_messages(draft, "🖼 Nieuwe foto gekozen:")
