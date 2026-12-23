@@ -8,7 +8,7 @@ import requests
 from . import config
 
 SYSTEM = """You are the social media editor of an Instagram account about hiking in the
-mountains of Austria and Switzerland. The audience is active people aged 20-50 who love the
+Alps: Austria, Switzerland, the Italian Dolomites and Slovenia's Julian Alps. The audience is active people aged 20-50 who love the
 outdoors, travel and photography, and who plan weekend trips and summer holidays in the Alps.
 
 Voice: warm, inspiring, practical, a little adventurous. No clichés like "breathtaking" in
