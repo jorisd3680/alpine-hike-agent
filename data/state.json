@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325654,
+  "telegram_offset": 392325658,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -89,19 +89,68 @@
         13,
         14
       ]
+    },
+    "20261223-406c1b": {
+      "id": "20261223-406c1b",
+      "hike_id": "stoos-ridge",
+      "status": "pending",
+      "kind": "reel",
+      "created": "2026-12-23T16:58:32+00:00",
+      "tried_pexels": [],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/stoos-ridge/20240702_105745.jpg",
+      "local_image": null,
+      "image_url": null,
+      "credit": null,
+      "reel": {
+        "type": "slides",
+        "files": [
+          "photos/stoos-ridge/20240702_105745.jpg",
+          "photos/stoos-ridge/20240702_131807.jpg",
+          "photos/stoos-ridge/20240702_112224.jpg",
+          "photos/stoos-ridge/20240702_114420.jpg",
+          "photos/stoos-ridge/20240702_121100.jpg"
+        ],
+        "music": "velariomusic-relaxing-582876.mp3"
+      },
+      "tried_reels": [
+        [
+          "photos/stoos-ridge/20240702_105745.jpg",
+          "photos/stoos-ridge/20240702_131807.jpg",
+          "photos/stoos-ridge/20240702_112224.jpg",
+          "photos/stoos-ridge/20240702_114420.jpg",
+          "photos/stoos-ridge/20240702_121100.jpg"
+        ]
+      ],
+      "caption_en": "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️\n\nWe hiked the Stoos ridge from Klingenstock to Fronalpstock in July: clouds below us, fog drifting over the ridge, then the lake again.\n\nYou get up there by one of the world's steepest funiculars, and on clear days you can see ten lakes.\n\nTip: it's a moderate walk with some exposed sections, so check the weather before you go. Best season: June to October. 🏔️\n\nSave it for next summer. Which ridge is on your list?",
+      "caption_nl": "Wolken onder ons, mist op de graat en dan ineens weer zicht op het meer. ☁️ Deze graatwandeling bij Stoos, van Klingenstock naar Fronalpstock, deden we op 2 juli 2024. Je komt boven met een van de steilste standkabelbanen ter wereld, en op heldere dagen zie je tien meren. Het is een gemiddelde tocht met een paar luchtige stukken, dus check vooraf het weer. Beste periode: juni tot oktober. Bewaar 'm voor de zomer! 🏔️ Welke graat staat bij jou op de lijst?",
+      "hashtags": [
+        "hiking",
+        "Stoos",
+        "Schwyz",
+        "Switzerland",
+        "LakeLucerne"
+      ],
+      "telegram_messages": [
+        19,
+        20
+      ]
     }
   },
   "used_hikes": [
     "luenersee",
     "five-lakes-zermatt",
-    "seebensee-drachensee"
+    "seebensee-drachensee",
+    "stoos-ridge"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [],
   "recent_hooks": [
     "Save this one for summer: a lake that looks painted. 🏔️",
     "Five lakes, one Matterhorn: start planning your summer now.",
-    "Let's daydream about Tyrolean lakes while winter does its thing."
+    "Let's daydream about Tyrolean lakes while winter does its thing.",
+    "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️"
   ],
   "last_publish_slot": "2026-12-23-08",
   "no_photos_notified": "2026-12-23",
@@ -110,5 +159,13 @@
     "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg",
     "File:Seebensee Alm with Seebensee, sheeps and Zugspitze.jpg"
   ],
-  "generate_error_notified": "2026-12-233"
+  "generate_error_notified": "2026-12-233",
+  "used_own_videos": [],
+  "used_slide_reels": [
+    "stoos-ridge"
+  ],
+  "recent_music": [
+    "velariomusic-relaxing-582876.mp3"
+  ],
+  "drafts_made": 1
 }
