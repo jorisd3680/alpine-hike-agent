@@ -24,6 +24,10 @@
         "Vorarlberg",
         "Brandnertal",
         "Austria"
+      ],
+      "telegram_messages": [
+        7,
+        8
       ]
     }
   },
