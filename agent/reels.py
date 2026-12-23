@@ -66,10 +66,12 @@ def can_make(state, hike):
 
 
 def music_files():
-    folder = config.ROOT / "music"
-    if not folder.is_dir():
-        return []
-    return sorted(p for p in folder.iterdir() if p.suffix.lower() in MUSIC_EXT)
+    """Muziek uit de map music/, en ook losse muziekbestanden in de hoofdmap van de repo."""
+    found = []
+    for folder in (config.ROOT / "music", config.ROOT):
+        if folder.is_dir():
+            found += [p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in MUSIC_EXT]
+    return sorted(found)
 
 
 def pick_music(state):
