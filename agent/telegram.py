@@ -1,5 +1,6 @@
 """Telegram-bot: stuurt concepten ter goedkeuring en leest je antwoorden."""
 import json
+import time
 
 import requests
 
@@ -23,7 +24,17 @@ def _call(method, data=None, files=None):
             return []
         return {"message_id": _dry_counter[0]}
     url = f"https://api.telegram.org/bot{config.secret('TELEGRAM_BOT_TOKEN')}/{method}"
-    resp = requests.post(url, data=data, files=files, timeout=60)
+    for attempt in range(4):  # kleine netwerkstoringen opvangen
+        try:
+            if files:
+                for f in files.values():
+                    f.seek(0)
+            resp = requests.post(url, data=data, files=files, timeout=60)
+            break
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            if attempt == 3:
+                raise RuntimeError(f"Telegram onbereikbaar ({method}): {type(exc).__name__}") from None
+            time.sleep(3 * (attempt + 1))
     body = resp.json()
     if not body.get("ok"):
         raise RuntimeError(f"Telegram {method} mislukt: {body}")
