@@ -11,6 +11,7 @@ DEFAULT = {
     "used_hikes": [],
     "used_pexels_ids": [],
     "used_own_photos": [],
+    "used_wikimedia": [],
     "recent_hooks": [],
     "last_publish_slot": None,
 }
@@ -57,4 +58,5 @@ def _prune(state):
     for d in done[:-100]:
         drafts.pop(d["id"], None)
     state["used_pexels_ids"] = state["used_pexels_ids"][-1000:]
+    state["used_wikimedia"] = state["used_wikimedia"][-1000:]
     state["recent_hooks"] = state["recent_hooks"][-10:]
