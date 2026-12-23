@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 0,
+  "telegram_offset": 392325649,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -29,19 +29,51 @@
         7,
         8
       ]
+    },
+    "20261223-b2d267": {
+      "id": "20261223-b2d267",
+      "hike_id": "five-lakes-zermatt",
+      "status": "pending",
+      "created": "2026-12-23T10:17:29+00:00",
+      "tried_pexels": [
+        "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg"
+      ],
+      "failures": 0,
+      "source": "wikimedia",
+      "ref": "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg",
+      "local_image": "media/20261223-b2d267.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261223-b2d267.jpg",
+      "credit": "Alltheswissthings, CC BY-SA 4.0, via Wikimedia Commons (bijgesneden)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Matterhorn_view_on_the_5-Seenweg_hiking_trail_near_Zermatt,_Switzerland.jpg",
+      "caption_en": "Five lakes, one Matterhorn: start planning your summer now.\n\nThe 5-Seenweg near Zermatt strings together the Stellisee, Grindjisee, Grünsee, Moosjisee and Leisee, and it's graded easy to moderate. On calm mornings, the Matterhorn can mirror in the Stellisee, which photographers will love 📸\n\nThe walk starts at Blauherd, reached by funicular and gondola, so the mountain views begin before you've even laced up your boots.\n\nBest season is July to September. Tip: if you're hoping for that reflection, plan an early start, because calm mornings are your best chance. Always check local conditions before you set off.\n\nSave this for your summer Alps list ⛰️ Who would you take along?",
+      "caption_nl": "Vijf bergmeren, één Matterhorn: tijd om je zomer alvast te plannen. De 5-Seenweg bij Zermatt voert langs onder meer de Stellisee en de Grünsee en is gemiddeld licht tot matig. Op windstille ochtenden kan de Matterhorn in de Stellisee weerspiegelen 📸 Je start bij Blauherd, bereikbaar met kabelspoorweg en gondel. Beste periode: juli tot september. Sla deze post op voor later ⛰️ Met wie ga jij?",
+      "hashtags": [
+        "hiking",
+        "Zermatt",
+        "Matterhorn",
+        "Valais",
+        "Switzerland"
+      ],
+      "telegram_messages": [
+        10,
+        11
+      ]
     }
   },
   "used_hikes": [
-    "luenersee"
+    "luenersee",
+    "five-lakes-zermatt"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [],
   "recent_hooks": [
-    "Save this one for summer: a lake that looks painted. 🏔️"
+    "Save this one for summer: a lake that looks painted. 🏔️",
+    "Five lakes, one Matterhorn: start planning your summer now."
   ],
   "last_publish_slot": null,
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
-    "File:Vandans Lünersee Vogelperspektive W.jpg"
+    "File:Vandans Lünersee Vogelperspektive W.jpg",
+    "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg"
   ]
 }
