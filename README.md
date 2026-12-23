@@ -5,7 +5,7 @@ Een AI-agent die een Instagram-pagina over hikes in Oostenrijk en Zwitserland op
 **Wat hij doet**
 
 1. Kiest een hike. Hikes met jullie **eigen foto's** krijgen voorrang, anders komt er een uit de startlijst (24 bekende hikes) en wisselt hij af tussen Oostenrijk en Zwitserland.
-2. Kiest een foto uit jullie eigen foto's. Optioneel kan hij ook gratis Pexels-foto's gebruiken, als je een Pexels-key hebt.
+2. Kiest een foto: eerst jullie eigen foto's, anders een vrij bruikbare foto van Wikimedia Commons (fotograaf en licentie komen in de caption). Optioneel ook Pexels, als je een Pexels-key hebt.
 3. Laat Claude een caption schrijven in het Engels en het Nederlands, met een openingszin die opvalt, een praktische tip, een vraag aan de volgers en 5 hashtags.
 4. Stuurt het concept naar jou op **Telegram** met knoppen: ✅ Plaatsen · ❌ Weg · 🖼 Andere foto · ✏️ Nieuwe tekst.
 5. Plaatst goedgekeurde posts op vaste tijden (standaard 8:00 en 19:00) via de **officiële Instagram API**.
@@ -91,6 +91,25 @@ Elke foto wordt één keer gepost. Met 2 posts per dag heb je dus ± 60 foto's p
 Tip: kies per hike je 5 à 10 beste foto's in plaats van alles. Een GitHub-repo blijft het best onder ± 1 GB.
 
 ---
+
+## Reels (video's)
+
+Ongeveer één op de drie concepten wordt een **Reel**: een staande video van 1080x1920.
+
+- **Eigen filmpjes**: zet een `.mp4` (of `.mov`) in de map van een hike, bv.
+  `photos/limmernsee-muttsee/uitzicht.mp4`. De agent kort hem in tot 30 seconden en maakt
+  hem staand; liggende video's krijgen een vage achtergrond. Max. 25 MB per bestand via
+  de GitHub-website. Het geluid wordt standaard weggelaten (geen gesprekken of wind).
+- **Diashow**: heeft een hike minstens 5 eigen foto's, dan maakt de agent er ook een
+  diashow-Reel van met een rustige zoom en zachte overgangen.
+- Op Telegram zie je de video zelf. **🖼 Andere foto/versie** maakt een andere versie,
+  **/reel** maakt meteen een Reel.
+- **Muziek**: zet een paar rechtenvrije nummers (`.mp3`) in een map `music/` in de repo,
+  bv. van Pixabay Music. De agent zet er telkens één onder de Reel, met een zachte fade.
+  Zonder die map worden Reels stil. Nummers uit de muziekbibliotheek van Instagram kan
+  de agent niet toevoegen (dat laat de Instagram-API niet toe).
+- **📲 Zelf plaatsen**: wil je een Reel met een trending nummer? Tik op die knop. Je krijgt
+  de video zonder muziek en de tekst, en plaatst hem zelf in de Instagram-app.
 
 ## Dagelijks gebruik (op Telegram)
 
