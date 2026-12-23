@@ -55,8 +55,8 @@ PUBLIC_MEDIA_BASE_URL = env(
 )
 
 # ---------- Reels ----------
-# Ongeveer elk zoveelste concept wordt een Reel (0 = nooit Reels).
-REEL_EVERY = int(env("REEL_EVERY", "3"))
+# Ongeveer elk zoveelste concept wordt een Reel (0 = nooit Reels). 7 = ca. 2 per week bij 2 posts per dag.
+REEL_EVERY = int(env("REEL_EVERY", "7"))
 # Minimaal aantal eigen foto's voor een diashow-Reel.
 REEL_MIN_PHOTOS = int(env("REEL_MIN_PHOTOS", "5"))
 # Eigen filmpjes worden ingekort tot dit aantal seconden.
