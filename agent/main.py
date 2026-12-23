@@ -154,12 +154,32 @@ def publish_one(state, reason=""):
     return True
 
 
+def current_slot(now=None):
+    """Het laatste posttijdstip dat al voorbij is, als het minder dan 4 uur geleden is.
+
+    GitHub start geplande runs niet altijd stipt; zo wordt een post van 19:00 ook
+    nog geplaatst als de eerstvolgende run pas om 20:30 komt. Te laat (bv. 's nachts)
+    wordt overgeslagen: dan wacht de post op het volgende tijdstip.
+    """
+    from datetime import timedelta
+    now = now or local_now()
+    candidates = []
+    for day in (now - timedelta(days=1), now):
+        for hour in config.POST_HOURS:
+            slot = day.replace(hour=hour, minute=0, second=0, microsecond=0)
+            if slot <= now:
+                candidates.append(slot)
+    if not candidates:
+        return None
+    latest = max(candidates)
+    if now - latest > timedelta(hours=4):
+        return None
+    return latest.strftime("%Y-%m-%d-%H")
+
+
 def maybe_publish_slot(state):
-    now = local_now()
-    if now.hour not in config.POST_HOURS:
-        return
-    slot = now.strftime("%Y-%m-%d-%H")
-    if state["last_publish_slot"] == slot:
+    slot = current_slot()
+    if not slot or state["last_publish_slot"] == slot:
         return
     if st.drafts_with(state, "approved"):
         state["last_publish_slot"] = slot
