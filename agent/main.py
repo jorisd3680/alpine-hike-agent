@@ -49,8 +49,28 @@ def create_draft(state, exclude_hikes=()):
     state["drafts"][draft_id] = draft
     state["recent_hooks"].append(captions.hook_of(draft["caption_en"]))
     hikes.mark_used(state, hike["id"])
-    _send(draft, hike)
+    _send_safely(draft, hike)
     return draft
+
+
+def _send_safely(draft, hike):
+    """Verstuurt het concept; lukt dat niet, dan probeert de volgende run het opnieuw."""
+    try:
+        _send(draft, hike)
+        draft.pop("send_failures", None)
+    except Exception as exc:  # noqa: BLE001
+        draft["send_failures"] = draft.get("send_failures", 0) + 1
+        print(f"Versturen van concept {draft['id']} mislukt: {exc}")
+        if draft["send_failures"] == 3:
+            telegram.send_text(f"⚠️ Concept {hike['name']} kon 3 keer niet verstuurd worden: {exc}")
+
+
+def resend_unsent(state):
+    """Concepten die door een storing niet (volledig) op Telegram kwamen, opnieuw sturen."""
+    for draft in st.drafts_with(state, "pending"):
+        msgs = draft.get("telegram_messages") or []
+        if len(msgs) < 2 and draft.get("send_failures", 0) < 6:
+            _send_safely(draft, hikes.by_id(draft["hike_id"]))
 
 
 def _register_photo(state, draft):
@@ -230,6 +250,7 @@ def tick():
     state = st.load()
     try:
         handle_updates(state)
+        resend_unsent(state)
         maybe_publish_slot(state)
         maybe_generate(state)
     except Exception as exc:  # noqa: BLE001
