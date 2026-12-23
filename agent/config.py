@@ -53,3 +53,18 @@ PUBLIC_MEDIA_BASE_URL = env(
     "PUBLIC_MEDIA_BASE_URL",
     f"https://raw.githubusercontent.com/{_repo}/{_branch}" if _repo else None,
 )
+
+# ---------- Reels ----------
+# Ongeveer elk zoveelste concept wordt een Reel (0 = nooit Reels).
+REEL_EVERY = int(env("REEL_EVERY", "3"))
+# Minimaal aantal eigen foto's voor een diashow-Reel.
+REEL_MIN_PHOTOS = int(env("REEL_MIN_PHOTOS", "5"))
+# Eigen filmpjes worden ingekort tot dit aantal seconden.
+REEL_MAX_SECONDS = float(env("REEL_MAX_SECONDS", "30"))
+# "mute" = geluid van eigen filmpjes weglaten (aanrader: geen gesprekken of wind),
+# "keep" = origineel geluid behouden.
+REEL_AUDIO = env("REEL_AUDIO", "mute").lower()
+# Muziek uit de map music/ onder de Reels zetten: "on" of "off".
+REEL_MUSIC = env("REEL_MUSIC", "on").lower()
+# Volume van die muziek (1.0 = origineel).
+REEL_MUSIC_VOLUME = float(env("REEL_MUSIC_VOLUME", "0.8"))

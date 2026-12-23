@@ -52,7 +52,7 @@ def _prune(state):
     """Houd het bestand klein: oude afgewezen concepten weg, lijsten begrenzen."""
     drafts = state["drafts"]
     done = sorted(
-        (d for d in drafts.values() if d["status"] in ("rejected", "published")),
+        (d for d in drafts.values() if d["status"] in ("rejected", "published", "manual")),
         key=lambda d: d["created"],
     )
     for d in done[:-100]:

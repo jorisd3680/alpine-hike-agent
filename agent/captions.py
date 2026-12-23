@@ -42,7 +42,7 @@ Return JSON with these keys:
 """
 
 
-def generate(hike, recent_hooks=(), own_photo=False):
+def generate(hike, recent_hooks=(), own_photo=False, reel=False):
     facts = "\n".join([
         f"- Name: {hike['name']}",
         f"- Country: {hike['country']}",
@@ -57,6 +57,10 @@ def generate(hike, recent_hooks=(), own_photo=False):
         facts += ("\n- The photo was taken by the account owners themselves on this hike. "
                   "You may write from a 'we' perspective (we hiked this), but do not invent "
                   "anecdotes beyond the personal notes.")
+    if reel:
+        facts += ("\n- Format: this post is a short vertical video (Instagram Reel) made from the "
+                  "account owners' own footage/photos of this hike. Keep the English caption to "
+                  "50-100 words, with a very short, punchy hook; viewers watch first, read second.")
     prompt = TEMPLATE.format(
         facts=facts,
         month=datetime.now().strftime("%B"),

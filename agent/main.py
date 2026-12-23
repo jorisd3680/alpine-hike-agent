@@ -9,17 +9,20 @@ import traceback
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import captions, config, hikes, instagram, photos, state as st, telegram
+from . import captions, config, hikes, instagram, photos, reels, state as st, telegram
 
 HELP = """🏔 Alpine Hike Agent
 Ik maak concepten voor Instagram en stuur ze hier ter goedkeuring.
 
 Knoppen onder elk concept:
 ✅ Plaatsen – wordt geplaatst op het volgende posttijdstip ({hours})
-🖼 Andere foto · ✏️ Nieuwe tekst · ❌ Weg
+🖼 Andere foto (bij een Reel: andere versie) · ✏️ Nieuwe tekst · ❌ Weg
+Bij een Reel ook: 📲 Zelf plaatsen – je krijgt de video zonder muziek en de tekst,
+om hem zelf in de app te plaatsen met een trending nummer.
 
 Commando's:
-/nieuw – maak meteen een nieuw concept
+/nieuw – maak meteen een nieuw foto-concept
+/reel – maak meteen een Reel van jullie eigen foto's of filmpjes
 /postnu – plaats het oudste goedgekeurde concept nu
 /status – overzicht"""
 
@@ -30,14 +33,72 @@ def local_now():
 
 # ---------------- concepten ----------------
 
-def create_draft(state, exclude_hikes=()):
+def _wants_reel(state):
+    if config.REEL_EVERY <= 0:
+        return False
+    return state.get("drafts_made", 0) % config.REEL_EVERY == config.REEL_EVERY - 1
+
+
+def create_draft(state, exclude_hikes=(), kind=None):
+    if kind == "reel" or (kind is None and _wants_reel(state)):
+        try:
+            draft = create_reel_draft(state)
+        except Exception as exc:  # noqa: BLE001
+            if kind == "reel":
+                raise
+            print(f"Reel lukte niet, dan een foto-post: {exc}")
+            draft = None
+        if draft:
+            return draft
+        if kind == "reel":
+            telegram.send_text("🎬 Geen hike met genoeg eigen foto's of filmpjes voor een Reel.")
+            return None
+    return _create_photo_draft(state, exclude_hikes)
+
+
+def create_reel_draft(state):
+    """Maakt een Reel-concept van eigen materiaal. Geeft None als dat nergens kan."""
+    options = [h for h in hikes.load_hikes() if reels.can_make(state, h)]
+    if not options:
+        return None
+    # Hikes met ongebruikte filmpjes eerst, daarna de minst recent gebruikte.
+    with_video = [h for h in options if reels.unused_videos(state, h)]
+    pool = with_video or options
+    used = state["used_hikes"]
+    hike = min(pool, key=lambda h: max([i for i, x in enumerate(used) if x == h["id"]], default=-1))
+    recipe = reels.choose(state, hike)
+    if not recipe:
+        return None
+    draft_id = st.new_id()
+    video = reels.render(recipe)  # meteen testen of de video lukt
+    try:
+        text = captions.generate(hike, state["recent_hooks"], own_photo=True, reel=True)
+        draft = {
+            "id": draft_id, "hike_id": hike["id"], "status": "pending", "kind": "reel",
+            "created": st.now_iso(), "tried_pexels": [], "failures": 0,
+            "source": "own", "ref": recipe["files"][0], "local_image": None,
+            "image_url": None, "credit": None, "reel": recipe, "tried_reels": [recipe["files"]],
+            **text,
+        }
+        reels.register(state, hike["id"], recipe)
+        state["drafts"][draft_id] = draft
+        state["recent_hooks"].append(captions.hook_of(draft["caption_en"]))
+        state["drafts_made"] = state.get("drafts_made", 0) + 1
+        hikes.mark_used(state, hike["id"])
+        _send_safely(draft, hike, video=video)
+    finally:
+        reels.cleanup(video)
+    return draft
+
+
+def _create_photo_draft(state, exclude_hikes=()):
     hike = hikes.pick_next(state, exclude=exclude_hikes)
     draft_id = st.new_id()
     photo = photos.choose(state, hike, draft_id)
     if not photo:
         # Geen bruikbare foto: probeer een andere hike.
         if len(exclude_hikes) < 5 and photos.pexels_enabled():
-            return create_draft(state, tuple(exclude_hikes) + (hike["id"],))
+            return _create_photo_draft(state, tuple(exclude_hikes) + (hike["id"],))
         raise RuntimeError("Geen foto gevonden voor meerdere hikes.")
     try:
         text = captions.generate(hike, state["recent_hooks"], own_photo=photo["source"] == "own")
@@ -52,15 +113,16 @@ def create_draft(state, exclude_hikes=()):
     _register_photo(state, draft)
     state["drafts"][draft_id] = draft
     state["recent_hooks"].append(captions.hook_of(draft["caption_en"]))
+    state["drafts_made"] = state.get("drafts_made", 0) + 1
     hikes.mark_used(state, hike["id"])
     _send_safely(draft, hike)
     return draft
 
 
-def _send_safely(draft, hike):
+def _send_safely(draft, hike, video=None):
     """Verstuurt het concept; lukt dat niet, dan probeert de volgende run het opnieuw."""
     try:
-        _send(draft, hike)
+        _send(draft, hike, video=video)
         draft.pop("send_failures", None)
     except Exception as exc:  # noqa: BLE001
         draft["send_failures"] = draft.get("send_failures", 0) + 1
@@ -87,9 +149,19 @@ def _register_photo(state, draft):
         state["used_own_photos"].append(draft["ref"])
 
 
-def _send(draft, hike):
+def _send(draft, hike, video=None):
     caption = captions.assemble(draft, hike)
-    draft["telegram_messages"] = telegram.send_draft(draft, caption, hike)
+    if draft.get("kind") == "reel":
+        own_video = video is None
+        video = video or reels.render(draft["reel"])
+        try:
+            draft["telegram_messages"] = telegram.send_draft(
+                draft, caption, hike, video=video, video_label=reels.label(draft["reel"]))
+        finally:
+            if own_video:
+                reels.cleanup(video)
+    else:
+        draft["telegram_messages"] = telegram.send_draft(draft, caption, hike)
 
 
 def _retire_messages(draft, note=None):
@@ -107,7 +179,47 @@ def _delete_media(draft):
             path.unlink()
 
 
+def change_reel(state, draft):
+    hike = hikes.by_id(draft["hike_id"])
+    tried = draft.setdefault("tried_reels", [])
+    recipe = None
+    for _ in range(5):
+        recipe = reels.choose(state, hike, tried=[f for t in tried for f in t])
+        if recipe and recipe["files"] not in tried:
+            break
+        recipe = None
+    if not recipe:
+        telegram.send_text(f"Geen andere Reel mogelijk voor {hike['name']}.")
+        return
+    video = reels.render(recipe)
+    try:
+        draft["reel"] = recipe
+        draft["ref"] = recipe["files"][0]
+        tried.append(recipe["files"])
+        reels.register(state, hike["id"], recipe)
+        _retire_messages(draft, "🎬 Nieuwe versie van de Reel:")
+        _send(draft, hike, video=video)
+    finally:
+        reels.cleanup(video)
+
+
+def send_manual(state, draft):
+    """Reel naar je gsm sturen om zelf te plaatsen met een trending nummer."""
+    hike = hikes.by_id(draft["hike_id"])
+    video = reels.render(draft["reel"], with_music=False)
+    try:
+        telegram.send_manual_kit(video, captions.assemble(draft, hike), hike["name"])
+    finally:
+        reels.cleanup(video)
+    draft["status"] = "manual"
+    draft["published"] = st.now_iso()
+    _retire_messages(draft, f"📲 {hike['name']}: video en tekst staan hierboven. "
+                            "De agent plaatst deze Reel dus niet zelf.")
+
+
 def change_photo(state, draft):
+    if draft.get("kind") == "reel":
+        return change_reel(state, draft)
     hike = hikes.by_id(draft["hike_id"])
     new = photos.choose(state, hike, draft["id"] + "b" + str(len(draft["tried_pexels"])),
                         tried=draft.get("tried_pexels", []))
@@ -124,7 +236,8 @@ def change_photo(state, draft):
 
 def change_text(state, draft):
     hike = hikes.by_id(draft["hike_id"])
-    draft.update(captions.generate(hike, state["recent_hooks"], own_photo=draft["source"] == "own"))
+    draft.update(captions.generate(hike, state["recent_hooks"], own_photo=draft["source"] == "own",
+                                   reel=draft.get("kind") == "reel"))
     state["recent_hooks"].append(captions.hook_of(draft["caption_en"]))
     _retire_messages(draft, "✏️ Nieuwe tekst geschreven:")
     _send(draft, hike)
@@ -139,19 +252,61 @@ def publish_one(state, reason=""):
     draft = approved[0]
     hike = hikes.by_id(draft["hike_id"])
     try:
-        link = instagram.publish(draft["image_url"], captions.assemble(draft, hike))
+        if draft.get("kind") == "reel":
+            link = _publish_reel(draft, hike)
+            if link is None:  # Instagram is de video nog aan het verwerken
+                return True
+        else:
+            link = instagram.publish(draft["image_url"], captions.assemble(draft, hike))
     except Exception as exc:  # noqa: BLE001
+        draft.pop("ig_container", None)
         draft["failures"] = draft.get("failures", 0) + 1
-        if draft["failures"] >= 3:
-            draft["status"] = "failed"
+        draft["status"] = "failed" if draft["failures"] >= 3 else "approved"
         telegram.send_text(f"⚠️ Plaatsen van {hike['name']} mislukt "
                            f"(poging {draft['failures']}/3):\n{exc}")
         return False
+    _mark_published(draft, hike, link, reason)
+    return True
+
+
+def _mark_published(draft, hike, link, reason=""):
+    draft.pop("ig_container", None)
     draft["status"] = "published"
     draft["published"] = st.now_iso()
     draft["permalink"] = link
-    telegram.send_text(f"🎉 Geplaatst{reason}: {hike['name']}\n{link}")
-    return True
+    soort = "Reel" if draft.get("kind") == "reel" else "post"
+    telegram.send_text(f"🎉 {soort.capitalize()} geplaatst{reason}: {hike['name']}\n{link}")
+
+
+def _publish_reel(draft, hike):
+    """Uploadt de Reel. Geeft de link terug, of None als Instagram nog bezig is."""
+    if draft.get("ig_container"):
+        return instagram.finish_reel(draft["ig_container"])
+    video = reels.render(draft["reel"])
+    try:
+        container = instagram.upload_reel(video, captions.assemble(draft, hike))
+    finally:
+        reels.cleanup(video)
+    draft["ig_container"] = container
+    draft["status"] = "processing"
+    return instagram.finish_reel(container, wait_seconds=120)
+
+
+def finish_processing(state):
+    """Reels die Instagram in een vorige run nog aan het verwerken was, afronden."""
+    for draft in st.drafts_with(state, "processing"):
+        hike = hikes.by_id(draft["hike_id"])
+        try:
+            link = instagram.finish_reel(draft["ig_container"])
+        except Exception as exc:  # noqa: BLE001
+            draft.pop("ig_container", None)
+            draft["failures"] = draft.get("failures", 0) + 1
+            draft["status"] = "failed" if draft["failures"] >= 3 else "approved"
+            telegram.send_text(f"⚠️ Reel {hike['name']} plaatsen mislukt "
+                               f"(poging {draft['failures']}/3):\n{exc}")
+            continue
+        if link:
+            _mark_published(draft, hike, link)
 
 
 def current_slot(now=None):
@@ -254,19 +409,25 @@ def handle_button(state, cq):
     elif action == "text":
         telegram.answer_callback(cq["id"], "Nieuwe tekst schrijven…")
         change_text(state, draft)
+    elif action == "manual" and draft.get("kind") == "reel":
+        telegram.answer_callback(cq["id"], "Video klaarmaken…")
+        send_manual(state, draft)
 
 
 def handle_command(state, text):
     cmd = text.split()[0] if text else ""
     if cmd in ("/nieuw", "/new"):
-        create_draft(state)
+        create_draft(state, kind="photo")
+    elif cmd == "/reel":
+        create_draft(state, kind="reel")
     elif cmd in ("/postnu", "/postnow"):
         if not publish_one(state, " (handmatig)"):
             telegram.send_text("Er staat niets goedgekeurd om te plaatsen.")
     elif cmd == "/status":
         d = state["drafts"].values()
         count = {s: sum(1 for x in d if x["status"] == s)
-                 for s in ("pending", "approved", "published", "failed")}
+                 for s in ("pending", "approved", "processing", "published", "failed")}
+        count["approved"] += count["processing"]
         last = st.drafts_with(state, "published")
         telegram.send_text(
             f"📊 Wachtend op jou: {count['pending']}\nIngepland: {count['approved']}\n"
@@ -283,6 +444,7 @@ def tick():
     try:
         handle_updates(state)
         resend_unsent(state)
+        finish_processing(state)
         maybe_publish_slot(state)
         maybe_generate(state)
     except Exception as exc:  # noqa: BLE001
@@ -300,10 +462,10 @@ def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "tick"
     if cmd == "tick":
         tick()
-    elif cmd == "new":
+    elif cmd in ("new", "reel"):
         state = st.load()
         try:
-            create_draft(state)
+            create_draft(state, kind="reel" if cmd == "reel" else None)
         finally:
             st.save(state)
     elif cmd == "check":

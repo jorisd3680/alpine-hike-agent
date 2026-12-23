@@ -9,9 +9,11 @@ from . import config
 BUTTONS = [
     [{"text": "✅ Plaatsen", "callback_data": "approve:{id}"},
      {"text": "❌ Weg", "callback_data": "reject:{id}"}],
-    [{"text": "🖼 Andere foto", "callback_data": "photo:{id}"},
+    [{"text": "🖼 Andere foto/versie", "callback_data": "photo:{id}"},
      {"text": "✏️ Nieuwe tekst", "callback_data": "text:{id}"}],
 ]
+
+REEL_EXTRA = [{"text": "📲 Zelf plaatsen (trending muziek)", "callback_data": "manual:{id}"}]
 
 _dry_counter = [1000]
 
@@ -29,7 +31,7 @@ def _call(method, data=None, files=None):
             if files:
                 for f in files.values():
                     f.seek(0)
-            resp = requests.post(url, data=data, files=files, timeout=60)
+            resp = requests.post(url, data=data, files=files, timeout=180 if files else 60)
             break
         except (requests.ConnectionError, requests.Timeout) as exc:
             if attempt == 3:
@@ -52,24 +54,43 @@ def send_text(text, buttons=None):
     return _call("sendMessage", data)["message_id"]
 
 
-def send_draft(draft, caption, hike):
-    """Stuurt foto + volledige caption met knoppen. Geeft de message-id's terug."""
+def send_draft(draft, caption, hike, video=None, video_label=None):
+    """Stuurt foto (of video) + volledige caption met knoppen. Geeft de message-id's terug."""
     label = f"📝 Concept {draft['id']}\n{hike['name']} ({hike['country']})"
-    if draft["source"] == "own":
+    if video is not None:
+        label += f"\n{video_label or '🎬 Reel'}"
+    elif draft["source"] == "own":
         label += "\nFoto: eigen foto"
     else:
         label += f"\nFoto ({draft['source']}): {draft.get('source_page') or draft.get('pexels_page', '')}"
         label += f"\nCredit: {draft.get('credit', '')}"
     data = {"chat_id": chat_id(), "caption": label[:1024]}
-    if draft.get("local_image"):
+    if video is not None:
+        with open(video, "rb") as f:
+            photo_msg = _call("sendVideo", {**data, "supports_streaming": "true",
+                                            "width": 1080, "height": 1920}, files={"video": f})
+    elif draft.get("local_image"):
         with open(config.ROOT / draft["local_image"], "rb") as f:
             photo_msg = _call("sendPhoto", data, files={"photo": f})
     else:
         photo_msg = _call("sendPhoto", {**data, "photo": draft["image_url"]})
+    rows = BUTTONS + ([REEL_EXTRA] if video is not None else [])
     buttons = [[{**b, "callback_data": b["callback_data"].format(id=draft["id"])} for b in row]
-               for row in BUTTONS]
+               for row in rows]
     text_id = send_text(caption, buttons)
     return [photo_msg["message_id"], text_id]
+
+
+def send_manual_kit(video, caption, hike_name):
+    """Stuurt de video als bestand (volle kwaliteit, zonder muziek) en de tekst om te kopiëren."""
+    with open(video, "rb") as f:
+        _call("sendDocument", {"chat_id": chat_id(), "caption": (
+            f"📲 {hike_name}: Reel zonder muziek.\n"
+            "1. Tik op het bestand → opslaan in je galerij\n"
+            "2. Instagram → + → Reel → kies de video\n"
+            "3. Kies een trending nummer (♪) en plak de tekst hieronder")[:1024]},
+            files={"document": (f"reel-{hike_name[:30]}.mp4", f, "video/mp4")})
+    send_text(caption)
 
 
 def remove_buttons(message_id, note=None):
