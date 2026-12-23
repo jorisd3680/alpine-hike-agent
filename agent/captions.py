@@ -37,6 +37,9 @@ Return JSON with these keys:
   (max 12 words). Include one practical tip based only on the facts, and end with a
   question or a call to save/share the post.
 - "caption_nl": Dutch version, natural Dutch (not a literal translation), 40-90 words.
+  Use the usual Dutch/Flemish names for places, e.g. Vierwoudstedenmeer (not Lake Lucerne),
+  Meer van Genève, Bodenmeer, Thunermeer, Brienzermeer, Gardameer, Comomeer,
+  Lago Maggiore, meer van Bled. In the English caption use the English names.
 - "hashtags": list of exactly {n_tags} relevant hashtags without the # sign, mixing one
   broad tag (e.g. hiking, alps) with specific ones (place, region, country).
 """
