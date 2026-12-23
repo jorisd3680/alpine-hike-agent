@@ -44,10 +44,11 @@ def send_text(text, buttons=None):
 def send_draft(draft, caption, hike):
     """Stuurt foto + volledige caption met knoppen. Geeft de message-id's terug."""
     label = f"📝 Concept {draft['id']}\n{hike['name']} ({hike['country']})"
-    if draft["source"] == "pexels":
-        label += f"\nFoto: {draft.get('pexels_page', 'Pexels')}"
-    else:
+    if draft["source"] == "own":
         label += "\nFoto: eigen foto"
+    else:
+        label += f"\nFoto ({draft['source']}): {draft.get('source_page') or draft.get('pexels_page', '')}"
+        label += f"\nCredit: {draft.get('credit', '')}"
     data = {"chat_id": chat_id(), "caption": label[:1024]}
     if draft.get("local_image"):
         with open(config.ROOT / draft["local_image"], "rb") as f:
