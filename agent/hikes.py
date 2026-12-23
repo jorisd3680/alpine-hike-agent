@@ -17,7 +17,10 @@ import random
 from . import config
 
 COUNTRY_MAP = {"oostenrijk": "Austria", "zwitserland": "Switzerland",
-               "österreich": "Austria", "schweiz": "Switzerland"}
+               "österreich": "Austria", "schweiz": "Switzerland",
+               "italië": "Italy", "italie": "Italy", "italia": "Italy",
+               "slovenië": "Slovenia", "slovenie": "Slovenia", "slovenija": "Slovenia",
+               "duitsland": "Germany", "frankrijk": "France"}
 INFO_KEYS = {"naam": "name", "name": "name", "land": "country", "country": "country",
              "regio": "region", "region": "region", "niveau": "level", "level": "level",
              "seizoen": "season", "season": "season", "notities": "notes", "notes": "notes"}
@@ -34,7 +37,7 @@ def load_hikes():
                 hikes[folder.name] = {
                     "id": folder.name,
                     "name": info.get("name", folder.name.replace("-", " ").title()),
-                    "country": info.get("country", "Austria/Switzerland"),
+                    "country": info.get("country", "the Alps"),
                     "region": info.get("region", "the Alps"),
                     "level": info.get("level", "unknown (do not mention)"),
                     "season": info.get("season", "summer"),
