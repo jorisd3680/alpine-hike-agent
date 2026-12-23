@@ -1,10 +1,10 @@
 {
-  "telegram_offset": 392325653,
+  "telegram_offset": 392325654,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
       "hike_id": "luenersee",
-      "status": "pending",
+      "status": "published",
       "created": "2026-12-23T10:06:50+00:00",
       "tried_pexels": [
         "File:Vandans Lünersee Vogelperspektive W.jpg"
@@ -28,7 +28,9 @@
       "telegram_messages": [
         7,
         8
-      ]
+      ],
+      "published": "2026-12-23T10:36:42+00:00",
+      "permalink": "https://www.instagram.com/p/DhSbaeiDCGT/"
     },
     "20261223-b2d267": {
       "id": "20261223-b2d267",
@@ -101,11 +103,12 @@
     "Five lakes, one Matterhorn: start planning your summer now.",
     "Let's daydream about Tyrolean lakes while winter does its thing."
   ],
-  "last_publish_slot": null,
+  "last_publish_slot": "2026-12-23-08",
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
     "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg",
     "File:Seebensee Alm with Seebensee, sheeps and Zugspitze.jpg"
-  ]
+  ],
+  "generate_error_notified": "2026-12-233"
 }
