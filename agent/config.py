@@ -35,6 +35,8 @@ DRAFT_BUFFER = int(env("DRAFT_BUFFER", "3"))
 # Instagram staat sinds eind 2025 maximaal 5 hashtags per post toe.
 MAX_HASHTAGS = int(env("MAX_HASHTAGS", "5"))
 PREFER_OWN_PHOTOS = env("PREFER_OWN_PHOTOS", "true").lower() == "true"
+# Fotobronnen in volgorde van voorkeur: own, wikimedia, pexels
+PHOTO_SOURCES = env("PHOTO_SOURCES", "own,wikimedia,pexels")
 
 CLAUDE_MODEL = env("CLAUDE_MODEL", "claude-sonnet-5-5")
 # Unified Login (nieuwe apps): graph.facebook.com. Oude Instagram Login-apps: graph.instagram.com
