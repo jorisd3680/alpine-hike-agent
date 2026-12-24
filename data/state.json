@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325658,
+  "telegram_offset": 392325667,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -35,7 +35,7 @@
     "20261223-b2d267": {
       "id": "20261223-b2d267",
       "hike_id": "five-lakes-zermatt",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-23T10:17:29+00:00",
       "tried_pexels": [
         "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg"
@@ -64,7 +64,7 @@
     "20261223-ac02cd": {
       "id": "20261223-ac02cd",
       "hike_id": "seebensee-drachensee",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-23T10:19:55+00:00",
       "tried_pexels": [
         "File:Seebensee Alm with Seebensee, sheeps and Zugspitze.jpg"
@@ -93,7 +93,7 @@
     "20261223-406c1b": {
       "id": "20261223-406c1b",
       "hike_id": "stoos-ridge",
-      "status": "pending",
+      "status": "rejected",
       "kind": "reel",
       "created": "2026-12-23T16:58:32+00:00",
       "tried_pexels": [],
@@ -136,21 +136,53 @@
         19,
         20
       ]
+    },
+    "20261224-1c2707": {
+      "id": "20261224-1c2707",
+      "hike_id": "rotlechtal",
+      "status": "pending",
+      "created": "2026-12-24T13:49:13+00:00",
+      "tried_pexels": [
+        "photos/rotlechtal/20250412_105126.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/rotlechtal/20250412_105126.jpg",
+      "local_image": "media/20261224-1c2707.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261224-1c2707.jpg",
+      "credit": null,
+      "caption_en": "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧\n\nWe walked the Rotlechschlucht near Rinnen, by Berwang in Tirol's Tiroler Zugspitz Arena, back in April 2025 during the Easter holidays. The path leads through the untamed gorge, past the Rotlech waterfall and over a wooden bridge above the churning water. Then the valley opens up to the green Rotlech reservoir, where the mountains reflect in the surface.\n\nIt's rated moderate. The zigzag paths in the gorge are steep, so sturdy shoes are a must. The best season runs from April to October, so it's a great one to plan for spring or summer. Always check current trail conditions locally before you set off.\n\nSave this for your next Tyrol trip 🏔️ Would you start with the gorge or the lake?",
+      "caption_nl": "Een wilde kloof, een bulderende waterval en een groen stuwmeer vol weerspiegelende bergen. 💧\n\nWij liepen de Rotlechschlucht bij Rinnen (Berwang, Tiroler Zugspitz Arena) in april 2025, tijdens de paasvakantie. Je wandelt langs de Rotlech-Wasserfall, steekt het kolkende water over via een houten brug en komt uit bij het Rotlech-Stausee. Let op: de zigzagpaden in de kloof zijn steil, dus stevige schoenen zijn nodig. Bewaar deze tip voor lente of zomer! 🏔️",
+      "hashtags": [
+        "hiking",
+        "tirol",
+        "austria",
+        "rotlechschlucht",
+        "tirolerzugspitzarena"
+      ],
+      "telegram_messages": [
+        24,
+        25
+      ]
     }
   },
   "used_hikes": [
     "luenersee",
     "five-lakes-zermatt",
     "seebensee-drachensee",
-    "stoos-ridge"
+    "stoos-ridge",
+    "rotlechtal"
   ],
   "used_pexels_ids": [],
-  "used_own_photos": [],
+  "used_own_photos": [
+    "photos/rotlechtal/20250412_105126.jpg"
+  ],
   "recent_hooks": [
     "Save this one for summer: a lake that looks painted. 🏔️",
     "Five lakes, one Matterhorn: start planning your summer now.",
     "Let's daydream about Tyrolean lakes while winter does its thing.",
-    "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️"
+    "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
+    "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧"
   ],
   "last_publish_slot": "2026-12-23-08",
   "no_photos_notified": "2026-12-23",
@@ -167,5 +199,5 @@
   "recent_music": [
     "velariomusic-relaxing-582876.mp3"
   ],
-  "drafts_made": 1
+  "drafts_made": 2
 }
