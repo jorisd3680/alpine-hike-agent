@@ -35,7 +35,7 @@
     "20261223-b2d267": {
       "id": "20261223-b2d267",
       "hike_id": "five-lakes-zermatt",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-23T10:17:29+00:00",
       "tried_pexels": [
         "File:Matterhorn view on the 5-Seenweg hiking trail near Zermatt, Switzerland.jpg"
@@ -59,7 +59,9 @@
       "telegram_messages": [
         10,
         11
-      ]
+      ],
+      "published": "2026-12-24T21:16:46+00:00",
+      "permalink": "https://www.instagram.com/p/DhWJdNalwM3/"
     },
     "20261223-ac02cd": {
       "id": "20261223-ac02cd",
@@ -184,7 +186,7 @@
     "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
     "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧"
   ],
-  "last_publish_slot": "2026-12-23-08",
+  "last_publish_slot": "2026-12-24-19",
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
