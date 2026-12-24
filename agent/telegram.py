@@ -30,7 +30,7 @@ def _call(method, data=None, files=None):
         try:
             if files:
                 for f in files.values():
-                    f.seek(0)
+                    (f[1] if isinstance(f, tuple) else f).seek(0)
             resp = requests.post(url, data=data, files=files, timeout=180 if files else 60)
             break
         except (requests.ConnectionError, requests.Timeout) as exc:
