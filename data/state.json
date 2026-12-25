@@ -168,6 +168,34 @@
         24,
         25
       ]
+    },
+    "20261225-6bc07b": {
+      "id": "20261225-6bc07b",
+      "hike_id": "alpstein-graat",
+      "status": "pending",
+      "created": "2026-12-25T15:30:51+00:00",
+      "tried_pexels": [
+        "photos/alpstein-graat/20250701_104952.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/alpstein-graat/20250701_104952.jpg",
+      "local_image": "media/20261225-6bc07b.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261225-6bc07b.jpg",
+      "credit": null,
+      "caption_en": "A stony ridge, a slim lake far below, and storm clouds on the horizon.\n\nThis is the Alpstein ridge walk in Appenzell, Switzerland. We hiked it on 1 July 2025: a rocky path along the crest, with the Alpstein's rock walls rising ahead and a green valley with a narrow lake below. The weather kept changing. We started under blue sky, and later dark clouds gathered over the flat land in the distance. 🌦️\n\nIt's rated medium to challenging, and the best season runs from June to October. Since it's December now, treat this as one to save and plan for next summer.\n\nPractical tip: the weather can turn, so check the forecast before you set off and pack layers for a change in the sky. 🥾\n\nWould you hike this ridge? Save it for your summer list and tag your hiking buddy. 🏔️",
+      "caption_nl": "Een stenig pad over de graat, een smal meer diep beneden en dreigende wolken in de verte.\n\nDe Alpstein-graatwandeling in Appenzell deden wij op 1 juli 2025. Je loopt met zicht op de rotswanden van het Alpstein, met onder je een groen dal. Het weer wisselde: eerst blauwe lucht, later donkere wolken boven het vlakke land. 🌦️\n\nNiveau: gemiddeld tot pittig. Beste periode: juni tot oktober. Bewaar hem voor de zomer en check vooraf de weersverwachting. 🥾\n\nStaat deze al op jouw lijstje?",
+      "hashtags": [
+        "hiking",
+        "alpstein",
+        "appenzell",
+        "switzerland",
+        "swissalps"
+      ],
+      "telegram_messages": [
+        28,
+        29
+      ]
     }
   },
   "used_hikes": [
@@ -175,18 +203,21 @@
     "five-lakes-zermatt",
     "seebensee-drachensee",
     "stoos-ridge",
-    "rotlechtal"
+    "rotlechtal",
+    "alpstein-graat"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
-    "photos/rotlechtal/20250412_105126.jpg"
+    "photos/rotlechtal/20250412_105126.jpg",
+    "photos/alpstein-graat/20250701_104952.jpg"
   ],
   "recent_hooks": [
     "Save this one for summer: a lake that looks painted. 🏔️",
     "Five lakes, one Matterhorn: start planning your summer now.",
     "Let's daydream about Tyrolean lakes while winter does its thing.",
     "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
-    "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧"
+    "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧",
+    "A stony ridge, a slim lake far below, and storm clouds on the horizon."
   ],
   "last_publish_slot": "2026-12-25-08",
   "no_photos_notified": "2026-12-23",
@@ -203,5 +234,5 @@
   "recent_music": [
     "velariomusic-relaxing-582876.mp3"
   ],
-  "drafts_made": 2
+  "drafts_made": 3
 }
