@@ -66,7 +66,7 @@
     "20261223-ac02cd": {
       "id": "20261223-ac02cd",
       "hike_id": "seebensee-drachensee",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-23T10:19:55+00:00",
       "tried_pexels": [
         "File:Seebensee Alm with Seebensee, sheeps and Zugspitze.jpg"
@@ -90,7 +90,9 @@
       "telegram_messages": [
         13,
         14
-      ]
+      ],
+      "published": "2026-12-25T07:59:16+00:00",
+      "permalink": "https://www.instagram.com/p/DhXS-wfCbfY/"
     },
     "20261223-406c1b": {
       "id": "20261223-406c1b",
@@ -186,7 +188,7 @@
     "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
     "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧"
   ],
-  "last_publish_slot": "2026-12-24-19",
+  "last_publish_slot": "2026-12-25-08",
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
