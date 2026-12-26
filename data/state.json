@@ -196,6 +196,34 @@
         28,
         29
       ]
+    },
+    "20261226-689a28": {
+      "id": "20261226-689a28",
+      "hike_id": "plansee",
+      "status": "pending",
+      "created": "2026-12-26T13:55:13+00:00",
+      "tried_pexels": [
+        "photos/plansee/20250410_104414.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/plansee/20250410_104414.jpg",
+      "local_image": "media/20261226-689a28.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261226-689a28.jpg",
+      "credit": null,
+      "caption_en": "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️\n\nThis one is for the save folder. We hiked above Plansee in Reutte, Tirol, on 10 April 2025, during the Easter holidays. The path runs high above the long turquoise lake, with snow-covered peaks on the far side and a little wooden hut along the way. Higher up there was still plenty of snow, a reminder that early spring in the Alps can feel like winter.\n\nPractical tip: the best season for this medium-level hike is April to October. If you go early in the season, expect snow at the top and check current conditions locally before you set off.\n\nFancy a lake hike with a view like this next year? Save it for your Tyrol plans and tag your hiking buddy. 💙",
+      "caption_nl": "Turquoise water, besneeuwde toppen en een pad vol uitzicht. 🏔️\n\nOp 10 april 2025 wandelden we in de paasvakantie hoog boven de Plansee bij Reutte in Tirol. Onderweg kwamen we een houten hutje tegen, en bovenaan lag nog flink wat sneeuw. Tip: het seizoen loopt van april tot oktober. Ga je vroeg, check dan vooraf de actuele omstandigheden. Bewaar deze voor je volgende Tirolreis en tag je wandelmaatje! 💙",
+      "hashtags": [
+        "hiking",
+        "plansee",
+        "tirol",
+        "reutte",
+        "austria"
+      ],
+      "telegram_messages": [
+        30,
+        31
+      ]
     }
   },
   "used_hikes": [
@@ -204,12 +232,14 @@
     "seebensee-drachensee",
     "stoos-ridge",
     "rotlechtal",
-    "alpstein-graat"
+    "alpstein-graat",
+    "plansee"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
     "photos/rotlechtal/20250412_105126.jpg",
-    "photos/alpstein-graat/20250701_104952.jpg"
+    "photos/alpstein-graat/20250701_104952.jpg",
+    "photos/plansee/20250410_104414.jpg"
   ],
   "recent_hooks": [
     "Save this one for summer: a lake that looks painted. 🏔️",
@@ -217,7 +247,8 @@
     "Let's daydream about Tyrolean lakes while winter does its thing.",
     "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
     "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧",
-    "A stony ridge, a slim lake far below, and storm clouds on the horizon."
+    "A stony ridge, a slim lake far below, and storm clouds on the horizon.",
+    "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️"
   ],
   "last_publish_slot": "2026-12-25-08",
   "no_photos_notified": "2026-12-23",
@@ -234,5 +265,5 @@
   "recent_music": [
     "velariomusic-relaxing-582876.mp3"
   ],
-  "drafts_made": 3
+  "drafts_made": 4
 }
