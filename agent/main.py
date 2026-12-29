@@ -23,6 +23,7 @@ om hem zelf in de app te plaatsen met een trending nummer.
 Commando's:
 /nieuw – maak meteen een nieuw foto-concept
 /reel – maak meteen een Reel van jullie eigen foto's of filmpjes
+/goedkeuren – plan alle wachtende concepten in één keer in
 /postnu – plaats het oudste goedgekeurde concept nu
 /status – overzicht"""
 
@@ -368,6 +369,8 @@ def maybe_generate(state):
 def handle_updates(state):
     updates = telegram.get_updates(state["telegram_offset"])
     me = telegram.chat_id()
+    print(f"Telegram: {len(updates)} update(s): "
+          + ", ".join(next((k for k in u if k != "update_id"), "?") for u in updates))
     for upd in updates:
         state["telegram_offset"] = upd["update_id"] + 1
         try:
@@ -414,12 +417,33 @@ def handle_button(state, cq):
         send_manual(state, draft)
 
 
+def approve_all(state):
+    """Alle wachtende concepten in één keer inplannen (reserve als knoppen haperen)."""
+    pending = st.drafts_with(state, "pending")
+    if not pending:
+        telegram.send_text("Er staat niets te wachten.")
+        return
+    names = []
+    for draft in pending:
+        hike = hikes.by_id(draft["hike_id"])
+        draft["status"] = "approved"
+        names.append(hike["name"])
+        try:
+            _retire_messages(draft, f"✅ {hike['name']} staat ingepland.")
+        except Exception:  # noqa: BLE001
+            pass
+    telegram.send_text("✅ Ingepland: " + ", ".join(names) + "\nVolgende posttijden: "
+                       + ", ".join(f"{h}:00" for h in config.POST_HOURS) + ".")
+
+
 def handle_command(state, text):
     cmd = text.split()[0] if text else ""
     if cmd in ("/nieuw", "/new"):
         create_draft(state, kind="photo")
     elif cmd == "/reel":
         create_draft(state, kind="reel")
+    elif cmd in ("/goedkeuren", "/ok", "/alles"):
+        approve_all(state)
     elif cmd in ("/postnu", "/postnow"):
         if not publish_one(state, " (handmatig)"):
             telegram.send_text("Er staat niets goedgekeurd om te plaatsen.")
