@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325677,
+  "telegram_offset": 392325682,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -144,7 +144,7 @@
     "20261224-1c2707": {
       "id": "20261224-1c2707",
       "hike_id": "rotlechtal",
-      "status": "pending",
+      "status": "published",
       "created": "2026-12-24T13:49:13+00:00",
       "tried_pexels": [
         "photos/rotlechtal/20250412_105126.jpg"
@@ -167,12 +167,14 @@
       "telegram_messages": [
         24,
         25
-      ]
+      ],
+      "published": "2026-12-29T18:46:37+00:00",
+      "permalink": "https://www.instagram.com/p/DhiwQHajs_s/"
     },
     "20261225-6bc07b": {
       "id": "20261225-6bc07b",
       "hike_id": "alpstein-graat",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-25T15:30:51+00:00",
       "tried_pexels": [
         "photos/alpstein-graat/20250701_104952.jpg"
@@ -200,7 +202,7 @@
     "20261226-689a28": {
       "id": "20261226-689a28",
       "hike_id": "plansee",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-26T13:55:13+00:00",
       "tried_pexels": [
         "photos/plansee/20250410_104414.jpg",
@@ -227,6 +229,34 @@
       ],
       "pexels_page": null,
       "source_page": null
+    },
+    "20261229-731e32": {
+      "id": "20261229-731e32",
+      "hike_id": "sigriswil-panoramabruecke",
+      "status": "pending",
+      "created": "2026-12-29T18:46:50+00:00",
+      "tried_pexels": [
+        "photos/sigriswil-panoramabruecke/20240707_122300.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/sigriswil-panoramabruecke/20240707_122300.jpg",
+      "local_image": "media/20261229-731e32.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261229-731e32.jpg",
+      "credit": null,
+      "caption_en": "Ready to cross a bridge hanging high above a gorge? 🌉\n\nMeet the Panoramabrücke in Sigriswil, Switzerland. We visited on 7 July 2024 under a cloudy sky, and the suspension bridge stretching over the gorge, with Lake Thun in view, was still the highlight. The walk is rated easy and works all year round, which makes it a great pick for a relaxed weekend near Thunersee.\n\nTip: grey skies don't have to cancel your plans here, but always check local conditions and access before you go, especially in winter. ❄️\n\nPlanning a Swiss weekend? Save this one and tag your hiking buddy.",
+      "caption_nl": "Durf jij over een hangbrug hoog boven een kloof? 🌉 In Sigriswil aan het Thunermeer vind je de Panoramabrücke. Wij liepen hier op 7 juli 2024, met bewolkt weer, en het uitzicht op het meer was er niet minder om. De wandeling is makkelijk en kan het hele jaar door. Check wel altijd vooraf de lokale omstandigheden. Bewaar deze tip voor je volgende Zwitserse weekendje! 🇨🇭",
+      "hashtags": [
+        "hiking",
+        "sigriswil",
+        "thunersee",
+        "switzerland",
+        "suspensionbridge"
+      ],
+      "telegram_messages": [
+        47,
+        48
+      ]
     }
   },
   "used_hikes": [
@@ -236,14 +266,16 @@
     "stoos-ridge",
     "rotlechtal",
     "alpstein-graat",
-    "plansee"
+    "plansee",
+    "sigriswil-panoramabruecke"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
     "photos/rotlechtal/20250412_105126.jpg",
     "photos/alpstein-graat/20250701_104952.jpg",
     "photos/plansee/20250410_104414.jpg",
-    "photos/plansee/20250410_105951.jpg"
+    "photos/plansee/20250410_105951.jpg",
+    "photos/sigriswil-panoramabruecke/20240707_122300.jpg"
   ],
   "recent_hooks": [
     "Save this one for summer: a lake that looks painted. 🏔️",
@@ -252,9 +284,10 @@
     "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
     "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧",
     "A stony ridge, a slim lake far below, and storm clouds on the horizon.",
-    "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️"
+    "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️",
+    "Ready to cross a bridge hanging high above a gorge? 🌉"
   ],
-  "last_publish_slot": "2026-12-25-08",
+  "last_publish_slot": "2026-12-29-19",
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
@@ -269,5 +302,5 @@
   "recent_music": [
     "velariomusic-relaxing-582876.mp3"
   ],
-  "drafts_made": 4
+  "drafts_made": 5
 }
