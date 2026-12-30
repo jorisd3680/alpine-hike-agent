@@ -174,7 +174,7 @@
     "20261225-6bc07b": {
       "id": "20261225-6bc07b",
       "hike_id": "alpstein-graat",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-25T15:30:51+00:00",
       "tried_pexels": [
         "photos/alpstein-graat/20250701_104952.jpg"
@@ -197,7 +197,9 @@
       "telegram_messages": [
         28,
         29
-      ]
+      ],
+      "published": "2026-12-30T07:01:56+00:00",
+      "permalink": "https://www.instagram.com/p/DhkEY5PDYxb/"
     },
     "20261226-689a28": {
       "id": "20261226-689a28",
@@ -287,7 +289,7 @@
     "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️",
     "Ready to cross a bridge hanging high above a gorge? 🌉"
   ],
-  "last_publish_slot": "2026-12-29-19",
+  "last_publish_slot": "2026-12-30-08",
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
