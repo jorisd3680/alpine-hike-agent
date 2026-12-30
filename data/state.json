@@ -259,6 +259,34 @@
         47,
         48
       ]
+    },
+    "20261230-f61b50": {
+      "id": "20261230-f61b50",
+      "hike_id": "blindsee",
+      "status": "pending",
+      "created": "2026-12-30T08:01:50+00:00",
+      "tried_pexels": [
+        "photos/blindsee/20250411_095826.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/blindsee/20250411_095826.jpg",
+      "local_image": "media/20261230-f61b50.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261230-f61b50.jpg",
+      "credit": null,
+      "caption_en": "Fallen tree trunks resting on the bed of a clear blue-green lake. 🌲\n\nThat's what greeted us at the Blindsee near Ehrwald in Tirol. We walked it on 11 April 2025, during the Easter holidays: the water so clear you can see every trunk below the surface, snow-dusted mountains standing behind it, and heather in bloom along the path. Spring in the Alps has its own quiet magic.\n\nIt's an easy hike, which makes it a lovely pick for a relaxed weekend or a day with mixed fitness levels. The best season runs from April to October, so it's one to save for when the snow melts and your calendar starts filling up. 📌\n\nTip: since we went in early spring, check local conditions before you go, as they can change from week to week.\n\nWho are you taking along to the Blindsee? Tag them and save this for your next Tirol trip.",
+      "caption_nl": "Omgevallen boomstammen op de bodem van glashelder groenblauw water. 🌲\n\nZo zag de Blindsee bij Ehrwald in Tirol eruit toen we er op 11 april 2025 wandelden, tijdens de paasvakantie. Met besneeuwde bergen op de achtergrond en bloeiende heide langs het pad. Een makkelijke wandeling, mooi van april tot oktober. Check vooraf de actuele omstandigheden ter plaatse.\n\nBewaar deze alvast voor je volgende Tirol-trip en tag je wandelmaatje! 📌",
+      "hashtags": [
+        "hiking",
+        "Blindsee",
+        "Ehrwald",
+        "Tirol",
+        "Austria"
+      ],
+      "telegram_messages": [
+        50,
+        51
+      ]
     }
   },
   "used_hikes": [
@@ -269,7 +297,8 @@
     "rotlechtal",
     "alpstein-graat",
     "plansee",
-    "sigriswil-panoramabruecke"
+    "sigriswil-panoramabruecke",
+    "blindsee"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
@@ -277,7 +306,8 @@
     "photos/alpstein-graat/20250701_104952.jpg",
     "photos/plansee/20250410_104414.jpg",
     "photos/plansee/20250410_105951.jpg",
-    "photos/sigriswil-panoramabruecke/20240707_122300.jpg"
+    "photos/sigriswil-panoramabruecke/20240707_122300.jpg",
+    "photos/blindsee/20250411_095826.jpg"
   ],
   "recent_hooks": [
     "Save this one for summer: a lake that looks painted. 🏔️",
@@ -287,7 +317,8 @@
     "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧",
     "A stony ridge, a slim lake far below, and storm clouds on the horizon.",
     "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️",
-    "Ready to cross a bridge hanging high above a gorge? 🌉"
+    "Ready to cross a bridge hanging high above a gorge? 🌉",
+    "Fallen tree trunks resting on the bed of a clear blue-green lake. 🌲"
   ],
   "last_publish_slot": "2026-12-30-08",
   "no_photos_notified": "2026-12-23",
@@ -304,5 +335,5 @@
   "recent_music": [
     "velariomusic-relaxing-582876.mp3"
   ],
-  "drafts_made": 5
+  "drafts_made": 6
 }
