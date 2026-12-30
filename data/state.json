@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325682,
+  "telegram_offset": 392325685,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -293,7 +293,7 @@
     "20261230-3baffc": {
       "id": "20261230-3baffc",
       "hike_id": "augstmatthorn",
-      "status": "pending",
+      "status": "manual",
       "kind": "reel",
       "created": "2026-12-30T18:02:36+00:00",
       "tried_pexels": [],
@@ -335,6 +335,35 @@
       "telegram_messages": [
         53,
         54
+      ],
+      "published": "2026-12-30T18:16:38+00:00"
+    },
+    "20261230-0cf5b1": {
+      "id": "20261230-0cf5b1",
+      "hike_id": "holzgau-hangbrug",
+      "status": "pending",
+      "created": "2026-12-30T18:16:54+00:00",
+      "tried_pexels": [
+        "photos/holzgau-hangbrug/20250412_141637.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/holzgau-hangbrug/20250412_141637.jpg",
+      "local_image": "media/20261230-0cf5b1.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261230-0cf5b1.jpg",
+      "credit": null,
+      "caption_en": "Tyrol has a waterfall that was made on purpose. 💧\n\nNear Holzgau in the Lechtal, the Simms-Wasserfall was created artificially in the 19th century by an Englishman who came to the village to hunt. Close by, the Hängebrücke Holzgau runs about 200 metres across the Höhenbachtal gorge, 110 metres up. It's one of the longest pedestrian suspension bridges in Austria, it's part of the Lechweg, and crossing it is free.\n\nWe did this easy-to-moderate hike on 12 April 2025, during the Easter holidays. The best season is May to October, so save it for your summer plans. 🌉\n\nTip: not great with heights? You can skip the bridge and walk around it via the valley.\n\nWould you cross it, or take the valley route?",
+      "caption_nl": "Een waterval die met opzet is aangelegd? Die vind je in Tirol. 💧\n\nBij Holzgau in het Lechtal werd de Simms-Wasserfall in de 19e eeuw kunstmatig gemaakt door een Engelsman die er kwam jagen. Vlakbij hangt de Hängebrücke Holzgau: zo'n 200 meter lang, 110 meter boven de kloof en gratis over te steken. Wij liepen hier op 12 april 2025, tijdens de paasvakantie. Het beste seizoen is mei tot oktober.\n\nHoogtevrees? Je kunt de brug ook omlopen via het dal. Bewaar deze voor je zomerplannen! 🌉",
+      "hashtags": [
+        "hiking",
+        "Holzgau",
+        "Lechtal",
+        "Tirol",
+        "Austria"
+      ],
+      "telegram_messages": [
+        58,
+        59
       ]
     }
   },
@@ -348,7 +377,8 @@
     "plansee",
     "sigriswil-panoramabruecke",
     "blindsee",
-    "augstmatthorn"
+    "augstmatthorn",
+    "holzgau-hangbrug"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
@@ -357,10 +387,10 @@
     "photos/plansee/20250410_104414.jpg",
     "photos/plansee/20250410_105951.jpg",
     "photos/sigriswil-panoramabruecke/20240707_122300.jpg",
-    "photos/blindsee/20250411_095826.jpg"
+    "photos/blindsee/20250411_095826.jpg",
+    "photos/holzgau-hangbrug/20250412_141637.jpg"
   ],
   "recent_hooks": [
-    "Save this one for summer: a lake that looks painted. 🏔️",
     "Five lakes, one Matterhorn: start planning your summer now.",
     "Let's daydream about Tyrolean lakes while winter does its thing.",
     "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
@@ -369,7 +399,8 @@
     "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️",
     "Ready to cross a bridge hanging high above a gorge? 🌉",
     "Fallen tree trunks resting on the bed of a clear blue-green lake. 🌲",
-    "This grassy knife-edge was the highlight of our whole trip. 🌿"
+    "This grassy knife-edge was the highlight of our whole trip. 🌿",
+    "Tyrol has a waterfall that was made on purpose. 💧"
   ],
   "last_publish_slot": "2026-12-30-19",
   "no_photos_notified": "2026-12-23",
@@ -388,5 +419,5 @@
     "velariomusic-relaxing-582876.mp3",
     "andriig-nature-nature-music-507181.mp3"
   ],
-  "drafts_made": 7
+  "drafts_made": 8
 }
