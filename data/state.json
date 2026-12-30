@@ -204,7 +204,7 @@
     "20261226-689a28": {
       "id": "20261226-689a28",
       "hike_id": "plansee",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-26T13:55:13+00:00",
       "tried_pexels": [
         "photos/plansee/20250410_104414.jpg",
@@ -230,7 +230,9 @@
         34
       ],
       "pexels_page": null,
-      "source_page": null
+      "source_page": null,
+      "published": "2026-12-30T18:02:11+00:00",
+      "permalink": "https://www.instagram.com/p/DhlP84ApZh8/"
     },
     "20261229-731e32": {
       "id": "20261229-731e32",
@@ -287,6 +289,53 @@
         50,
         51
       ]
+    },
+    "20261230-3baffc": {
+      "id": "20261230-3baffc",
+      "hike_id": "augstmatthorn",
+      "status": "pending",
+      "kind": "reel",
+      "created": "2026-12-30T18:02:36+00:00",
+      "tried_pexels": [],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/augstmatthorn/20240705_163950.jpg",
+      "local_image": null,
+      "image_url": null,
+      "credit": null,
+      "reel": {
+        "type": "slides",
+        "files": [
+          "photos/augstmatthorn/20240705_163950.jpg",
+          "photos/augstmatthorn/20240705_155049.jpg",
+          "photos/augstmatthorn/20240705_153734.jpg",
+          "photos/augstmatthorn/20240705_155103.jpg",
+          "photos/augstmatthorn/20240705_161109.jpg"
+        ],
+        "music": "andriig-nature-nature-music-507181.mp3"
+      },
+      "tried_reels": [
+        [
+          "photos/augstmatthorn/20240705_163950.jpg",
+          "photos/augstmatthorn/20240705_155049.jpg",
+          "photos/augstmatthorn/20240705_153734.jpg",
+          "photos/augstmatthorn/20240705_155103.jpg",
+          "photos/augstmatthorn/20240705_161109.jpg"
+        ]
+      ],
+      "caption_en": "This grassy knife-edge was the highlight of our whole trip. 🌿\n\nWe hiked Augstmatthorn on 5 July 2024, just the two of us, under a sunny sky with beautiful clouds. The ridge above turquoise Lake Brienz was the high point. Add big views of the Bernese Alps and ibex that are often spotted, and you have a proper Bernese Oberland day.\n\nIt's a hard hike with an exposed ridge, so sure-footedness is a must. Best season is July to October, so save this for your summer planning. 🏔️\n\nWould you walk the ridge? Tag your hiking partner.",
+      "caption_nl": "Deze grasgraat was het hoogtepunt van onze hele reis. 🌿\n\nOp 5 juli 2024 liepen we de Augstmatthorn, met z'n tweeën, onder een zonnige hemel met mooie wolken. Over de graat boven het turquoise Brienzermeer lopen was onvergetelijk. Je krijgt ook groots uitzicht op de Berner Alpen, en vaak zie je steenbokken.\n\nWel een zware tocht: de graat is uitgesetten en je moet zeker op je benen staan. Beste tijd: juli tot oktober. Bewaar 'm voor je zomerplannen! 🏔️",
+      "hashtags": [
+        "hiking",
+        "augstmatthorn",
+        "brienzermeer",
+        "berneroberland",
+        "switzerland"
+      ],
+      "telegram_messages": [
+        53,
+        54
+      ]
     }
   },
   "used_hikes": [
@@ -298,7 +347,8 @@
     "alpstein-graat",
     "plansee",
     "sigriswil-panoramabruecke",
-    "blindsee"
+    "blindsee",
+    "augstmatthorn"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
@@ -318,9 +368,10 @@
     "A stony ridge, a slim lake far below, and storm clouds on the horizon.",
     "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️",
     "Ready to cross a bridge hanging high above a gorge? 🌉",
-    "Fallen tree trunks resting on the bed of a clear blue-green lake. 🌲"
+    "Fallen tree trunks resting on the bed of a clear blue-green lake. 🌲",
+    "This grassy knife-edge was the highlight of our whole trip. 🌿"
   ],
-  "last_publish_slot": "2026-12-30-08",
+  "last_publish_slot": "2026-12-30-19",
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
@@ -330,10 +381,12 @@
   "generate_error_notified": "2026-12-233",
   "used_own_videos": [],
   "used_slide_reels": [
-    "stoos-ridge"
+    "stoos-ridge",
+    "augstmatthorn"
   ],
   "recent_music": [
-    "velariomusic-relaxing-582876.mp3"
+    "velariomusic-relaxing-582876.mp3",
+    "andriig-nature-nature-music-507181.mp3"
   ],
-  "drafts_made": 6
+  "drafts_made": 7
 }
