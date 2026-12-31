@@ -6,14 +6,23 @@ import requests
 
 from . import config
 
-BUTTONS = [
-    [{"text": "✅ Plaatsen", "callback_data": "approve:{id}"},
-     {"text": "❌ Weg", "callback_data": "reject:{id}"}],
-    [{"text": "🖼 Andere foto/versie", "callback_data": "photo:{id}"},
-     {"text": "✏️ Nieuwe tekst", "callback_data": "text:{id}"}],
+# Geen knoppen: Telegram bewaart een tik op een knop maar heel kort, terwijl de agent
+# maar elk kwartier kijkt. Een aantikbare opdracht is een gewoon bericht en blijft wel staan.
+ACTIONS = [
+    ("✅ Plaatsen", "plaats"),
+    ("❌ Weg", "weg"),
+    ("🖼 Andere foto/versie", "foto"),
+    ("✏️ Nieuwe tekst", "tekst"),
 ]
+REEL_ACTION = ("📲 Zelf plaatsen (trending muziek)", "zelf")
 
-REEL_EXTRA = [{"text": "📲 Zelf plaatsen (trending muziek)", "callback_data": "manual:{id}"}]
+
+def action_lines(draft):
+    """Aantikbare opdrachten voor één concept, bv. /plaats_20261230_f61b50"""
+    rows = ACTIONS + ([REEL_ACTION] if draft.get("kind") == "reel" else [])
+    key = draft["id"].replace("-", "_")
+    return "\n".join(f"{label}: /{cmd}_{key}" for label, cmd in rows)
+
 
 _dry_counter = [1000]
 
@@ -55,7 +64,7 @@ def send_text(text, buttons=None):
 
 
 def send_draft(draft, caption, hike, video=None, video_label=None):
-    """Stuurt foto (of video) + volledige caption met knoppen. Geeft de message-id's terug."""
+    """Stuurt foto (of video) + volledige caption met aantikbare opdrachten. Geeft de message-id's terug."""
     label = f"📝 Concept {draft['id']}\n{hike['name']} ({hike['country']})"
     if video is not None:
         label += f"\n{video_label or '🎬 Reel'}"
@@ -74,10 +83,8 @@ def send_draft(draft, caption, hike, video=None, video_label=None):
             photo_msg = _call("sendPhoto", data, files={"photo": f})
     else:
         photo_msg = _call("sendPhoto", {**data, "photo": draft["image_url"]})
-    rows = BUTTONS + ([REEL_EXTRA] if video is not None else [])
-    buttons = [[{**b, "callback_data": b["callback_data"].format(id=draft["id"])} for b in row]
-               for row in rows]
-    text_id = send_text(caption, buttons)
+    text_id = send_text(f"{caption[:3700]}\n\n━━━━━━━━━━\n👇 Tik op je keuze "
+                        f"(antwoord binnen een kwartier)\n\n{action_lines(draft)}")
     return [photo_msg["message_id"], text_id]
 
 
@@ -106,6 +113,8 @@ def remove_buttons(message_id, note=None):
 
 
 def answer_callback(callback_id, text=""):
+    if not callback_id:  # kwam binnen als opdracht, niet als knop
+        return
     try:
         _call("answerCallbackQuery", {"callback_query_id": callback_id, "text": text[:200]})
     except RuntimeError:
