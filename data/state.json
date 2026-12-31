@@ -237,7 +237,7 @@
     "20261229-731e32": {
       "id": "20261229-731e32",
       "hike_id": "sigriswil-panoramabruecke",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-29T18:46:50+00:00",
       "tried_pexels": [
         "photos/sigriswil-panoramabruecke/20240707_122300.jpg"
@@ -260,7 +260,9 @@
       "telegram_messages": [
         47,
         48
-      ]
+      ],
+      "published": "2026-12-31T18:02:01+00:00",
+      "permalink": "https://www.instagram.com/p/Dhn0unWCXsk/"
     },
     "20261230-f61b50": {
       "id": "20261230-f61b50",
@@ -368,6 +370,34 @@
         58,
         59
       ]
+    },
+    "20261231-6944c3": {
+      "id": "20261231-6944c3",
+      "hike_id": "seelisberg-vierwoudstedenmeer",
+      "status": "pending",
+      "created": "2026-12-31T18:02:07+00:00",
+      "tried_pexels": [
+        "photos/seelisberg-vierwoudstedenmeer/20250708_201347.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/seelisberg-vierwoudstedenmeer/20250708_201347.jpg",
+      "local_image": "media/20261231-6944c3.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20261231-6944c3.jpg",
+      "credit": null,
+      "caption_en": "Take the little red cable railway up, and the views start right away. 🚠\n\nThis easy walk in Seelisberg, Uri, was one of our favourite days out in Switzerland. We did it on 8 July 2025: the red funicular lifts you from the shore of Lake Lucerne up to Seelisberg, and from there you wander across green meadows high above the water. Every few minutes the lake and the mountains around it pop back into view. In the evening, the light turned golden over the lake. 🌅\n\nThe best season is April to October, so right now it's one to save and plan for spring or summer. Practical tip: since the walk is easy and the light is so lovely later in the day, consider saving it for the evening hours so you can catch that golden glow over the water.\n\nPlanning a Swiss trip next year? Save this post for later and tag the person you'd take along.",
+      "caption_nl": "Met het rode kabelspoortje omhoog en het uitzicht begint meteen. 🚠\n\nOp 8 juli 2025 wandelden we deze makkelijke route bij Seelisberg in Uri. Vanaf het Vierwoudstedenmeer ging het omhoog, daarna liepen we over groene weiden hoog boven het water, met steeds weer zicht op het meer en de bergen. 's Avonds kleurde het licht goud. 🌅\n\nBeste seizoen: april tot oktober. Bewaar deze dus alvast voor je plannen voor volgend jaar. Wie neem jij mee naar Zwitserland?",
+      "hashtags": [
+        "hiking",
+        "seelisberg",
+        "vierwoudstedenmeer",
+        "uri",
+        "switzerland"
+      ],
+      "telegram_messages": [
+        78,
+        79
+      ]
     }
   },
   "used_hikes": [
@@ -381,7 +411,8 @@
     "sigriswil-panoramabruecke",
     "blindsee",
     "augstmatthorn",
-    "holzgau-hangbrug"
+    "holzgau-hangbrug",
+    "seelisberg-vierwoudstedenmeer"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
@@ -392,10 +423,10 @@
     "photos/sigriswil-panoramabruecke/20240707_122300.jpg",
     "photos/blindsee/20250411_095826.jpg",
     "photos/holzgau-hangbrug/20250412_141637.jpg",
-    "photos/blindsee/20250411_095601.jpg"
+    "photos/blindsee/20250411_095601.jpg",
+    "photos/seelisberg-vierwoudstedenmeer/20250708_201347.jpg"
   ],
   "recent_hooks": [
-    "Five lakes, one Matterhorn: start planning your summer now.",
     "Let's daydream about Tyrolean lakes while winter does its thing.",
     "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
     "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧",
@@ -404,9 +435,10 @@
     "Ready to cross a bridge hanging high above a gorge? 🌉",
     "Fallen tree trunks resting on the bed of a clear blue-green lake. 🌲",
     "This grassy knife-edge was the highlight of our whole trip. 🌿",
-    "Tyrol has a waterfall that was made on purpose. 💧"
+    "Tyrol has a waterfall that was made on purpose. 💧",
+    "Take the little red cable railway up, and the views start right away. 🚠"
   ],
-  "last_publish_slot": "2026-12-30-19",
+  "last_publish_slot": "2026-12-31-19",
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
@@ -423,5 +455,5 @@
     "velariomusic-relaxing-582876.mp3",
     "andriig-nature-nature-music-507181.mp3"
   ],
-  "drafts_made": 8
+  "drafts_made": 9
 }
