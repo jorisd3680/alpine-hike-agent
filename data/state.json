@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325692,
+  "telegram_offset": 392325693,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -265,7 +265,7 @@
     "20261230-f61b50": {
       "id": "20261230-f61b50",
       "hike_id": "blindsee",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-30T08:01:50+00:00",
       "tried_pexels": [
         "photos/blindsee/20250411_095826.jpg",
