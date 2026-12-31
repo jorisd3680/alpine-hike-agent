@@ -14,7 +14,7 @@ from . import captions, config, hikes, instagram, photos, reels, state as st, te
 HELP = """🏔 Alpine Hike Agent
 Ik maak concepten voor Instagram en stuur ze hier ter goedkeuring.
 
-Knoppen onder elk concept:
+Opdrachten onder elk concept (tik erop):
 ✅ Plaatsen – wordt geplaatst op het volgende posttijdstip ({hours})
 🖼 Andere foto (bij een Reel: andere versie) · ✏️ Nieuwe tekst · ❌ Weg
 Bij een Reel ook: 📲 Zelf plaatsen – je krijgt de video zonder muziek en de tekst,
@@ -389,6 +389,25 @@ def handle_updates(state):
             traceback.print_exc()
 
 
+COMMAND_ACTIONS = {"plaats": "approve", "weg": "reject", "foto": "photo",
+                   "tekst": "text", "zelf": "manual"}
+
+
+def handle_draft_command(state, cmd):
+    """/plaats_20261230_f61b50 en dergelijke. Geeft False als het iets anders is."""
+    word, _, key = cmd.lstrip("/").partition("_")
+    action = COMMAND_ACTIONS.get(word)
+    if not action or not key:
+        return False
+    draft_id = key.replace("_", "-")
+    draft = state["drafts"].get(draft_id)
+    if not draft or draft["status"] != "pending":
+        telegram.send_text("Dit concept is al afgehandeld.")
+    else:
+        handle_button(state, {"id": None, "data": f"{action}:{draft_id}"})
+    return True
+
+
 def handle_button(state, cq):
     action, _, draft_id = cq.get("data", "").partition(":")
     draft = state["drafts"].get(draft_id)
@@ -438,6 +457,8 @@ def approve_all(state):
 
 def handle_command(state, text):
     cmd = text.split()[0] if text else ""
+    if handle_draft_command(state, cmd):
+        return
     if cmd in ("/nieuw", "/new"):
         create_draft(state, kind="photo")
     elif cmd == "/reel":
@@ -457,6 +478,9 @@ def handle_command(state, text):
             f"📊 Wachtend op jou: {count['pending']}\nIngepland: {count['approved']}\n"
             f"Geplaatst: {count['published']}\nMislukt: {count['failed']}\n"
             + (f"Laatste post: {last[-1].get('permalink')}" if last else ""))
+        for draft in st.drafts_with(state, "pending"):
+            telegram.send_text(f"⏳ {hikes.by_id(draft['hike_id'])['name']}\n\n"
+                               + telegram.action_lines(draft))
     else:
         telegram.send_text(HELP.format(hours=", ".join(f"{h}:00" for h in config.POST_HOURS)))
 
