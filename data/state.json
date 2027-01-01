@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325696,
+  "telegram_offset": 392325697,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -434,7 +434,7 @@
     "20270101-354342": {
       "id": "20270101-354342",
       "hike_id": "truemmelbachfaelle",
-      "status": "pending",
+      "status": "approved",
       "created": "2027-01-01T18:01:54+00:00",
       "tried_pexels": [
         "photos/truemmelbachfaelle/20250707_110216.jpg",
