@@ -400,6 +400,34 @@
         78,
         79
       ]
+    },
+    "20270101-18fac8": {
+      "id": "20270101-18fac8",
+      "hike_id": "sustenpass",
+      "status": "pending",
+      "created": "2027-01-01T08:01:50+00:00",
+      "tried_pexels": [
+        "photos/sustenpass/20250709_160553.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/sustenpass/20250709_160553.jpg",
+      "local_image": "media/20270101-18fac8.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20270101-18fac8.jpg",
+      "credit": null,
+      "caption_en": "A winding pass road, a glacier tongue and grey rock dusted with snow. 🏔️\n\nWe did this one on 9 July 2025: up the curving Sustenpass road between the Bernese Oberland and Uri, with the Steingletscher coming into view, a glacial lake below and rugged grey rock still holding its snow. It's an easy, short walk from the pass road, so it works well as a relaxed stop on a road trip or a gentle day out in the mountains.\n\nRight now, in January, the pass is closed for winter, so consider this one for your planning list. The best season runs from June to October. Tip: check that the pass is open before you set off, since the season depends on the year.\n\nWould you add this to your Swiss summer list? Save it for later. 🗺️",
+      "caption_nl": "Bochtige pasweg, een gletsjertong en grijze rotsen met sneeuw. 🏔️\n\nOp 9 juli 2025 reden we over de Sustenpass, tussen Berner Oberland en Uri, met uitzicht op de Steingletscher, een gletsjermeer en ruige rotsen. Het is een makkelijke, korte wandeling vanaf de pasweg. Nu is de pas dicht vanwege de winter, dus bewaar deze voor later: juni tot oktober is de beste tijd. Check vooraf of de pas open is. 🗺️\n\nStaat Zwitserland op je zomerlijstje? Bewaar deze post alvast!",
+      "hashtags": [
+        "hiking",
+        "switzerland",
+        "sustenpass",
+        "steingletscher",
+        "swissalps"
+      ],
+      "telegram_messages": [
+        83,
+        84
+      ]
     }
   },
   "used_hikes": [
@@ -414,7 +442,8 @@
     "blindsee",
     "augstmatthorn",
     "holzgau-hangbrug",
-    "seelisberg-vierwoudstedenmeer"
+    "seelisberg-vierwoudstedenmeer",
+    "sustenpass"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
@@ -426,10 +455,10 @@
     "photos/blindsee/20250411_095826.jpg",
     "photos/holzgau-hangbrug/20250412_141637.jpg",
     "photos/blindsee/20250411_095601.jpg",
-    "photos/seelisberg-vierwoudstedenmeer/20250708_201347.jpg"
+    "photos/seelisberg-vierwoudstedenmeer/20250708_201347.jpg",
+    "photos/sustenpass/20250709_160553.jpg"
   ],
   "recent_hooks": [
-    "Let's daydream about Tyrolean lakes while winter does its thing.",
     "Clouds below, fog on the ridge, then Lake Lucerne appears. ☁️",
     "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧",
     "A stony ridge, a slim lake far below, and storm clouds on the horizon.",
@@ -438,7 +467,8 @@
     "Fallen tree trunks resting on the bed of a clear blue-green lake. 🌲",
     "This grassy knife-edge was the highlight of our whole trip. 🌿",
     "Tyrol has a waterfall that was made on purpose. 💧",
-    "Take the little red cable railway up, and the views start right away. 🚠"
+    "Take the little red cable railway up, and the views start right away. 🚠",
+    "A winding pass road, a glacier tongue and grey rock dusted with snow. 🏔️"
   ],
   "last_publish_slot": "2027-01-01-08",
   "no_photos_notified": "2026-12-23",
@@ -457,5 +487,5 @@
     "velariomusic-relaxing-582876.mp3",
     "andriig-nature-nature-music-507181.mp3"
   ],
-  "drafts_made": 9
+  "drafts_made": 10
 }
