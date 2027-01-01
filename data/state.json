@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325694,
+  "telegram_offset": 392325695,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -437,13 +437,14 @@
       "status": "pending",
       "created": "2027-01-01T18:01:54+00:00",
       "tried_pexels": [
-        "photos/truemmelbachfaelle/20250707_110216.jpg"
+        "photos/truemmelbachfaelle/20250707_110216.jpg",
+        "photos/truemmelbachfaelle/20250707_113719.jpg"
       ],
       "failures": 0,
       "source": "own",
-      "ref": "photos/truemmelbachfaelle/20250707_110216.jpg",
-      "local_image": "media/20270101-354342.jpg",
-      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20270101-354342.jpg",
+      "ref": "photos/truemmelbachfaelle/20250707_113719.jpg",
+      "local_image": "media/20270101-354342b1.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20270101-354342b1.jpg",
       "credit": null,
       "caption_en": "Ten glacier waterfalls, and you walk right inside the mountain. 💧\n\nWe hiked through the Lauterbrunnen Valley first, with its steep rock walls and waterfalls on every side. Then came the Trümmelbach Falls: a tunnel lift, stairs and lit paths lead you into the rock, where meltwater from the glaciers around the Jungfrau thunders through a narrow gorge with incredible force.\n\nWe did it on 7 July 2025. It's an easy outing, but the stairs and paths are slippery, so wear shoes with good grip.\n\nThe falls are typically visited from April to early November, so save this post now and plan it into your next Bernese Oberland trip. 🇨🇭\n\nWould you rather hear a waterfall from the outside or step inside the mountain?",
       "caption_nl": "Tien gletsjerwatervallen, en jij loopt er dwars doorheen. 💧\n\nEerst wandelden we door het Lauterbrunnental met zijn steile rotswanden en watervallen. Daarna volgden de Trümmelbachfälle: met een tunnellift, trappen en verlichte paden ga je de berg in, waar smeltwater van de gletsjers rond de Jungfrau met enorme kracht door de smalle kloof dondert.\n\nTip: draag goede schoenen, want het is glad. Het seizoen loopt van april tot begin november, dus bewaar deze post alvast voor je volgende trip naar Zwitserland. 🇨🇭",
@@ -455,9 +456,11 @@
         "Switzerland"
       ],
       "telegram_messages": [
-        86,
-        87
-      ]
+        90,
+        91
+      ],
+      "pexels_page": null,
+      "source_page": null
     }
   },
   "used_hikes": [
@@ -488,7 +491,8 @@
     "photos/blindsee/20250411_095601.jpg",
     "photos/seelisberg-vierwoudstedenmeer/20250708_201347.jpg",
     "photos/sustenpass/20250709_160553.jpg",
-    "photos/truemmelbachfaelle/20250707_110216.jpg"
+    "photos/truemmelbachfaelle/20250707_110216.jpg",
+    "photos/truemmelbachfaelle/20250707_113719.jpg"
   ],
   "recent_hooks": [
     "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧",
