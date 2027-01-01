@@ -267,7 +267,7 @@
     "20261230-f61b50": {
       "id": "20261230-f61b50",
       "hike_id": "blindsee",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-30T08:01:50+00:00",
       "tried_pexels": [
         "photos/blindsee/20250411_095826.jpg",
@@ -293,7 +293,9 @@
         73
       ],
       "pexels_page": null,
-      "source_page": null
+      "source_page": null,
+      "published": "2027-01-01T07:01:57+00:00",
+      "permalink": "https://www.instagram.com/p/DhpN--wICKk/"
     },
     "20261230-3baffc": {
       "id": "20261230-3baffc",
@@ -438,7 +440,7 @@
     "Tyrol has a waterfall that was made on purpose. 💧",
     "Take the little red cable railway up, and the views start right away. 🚠"
   ],
-  "last_publish_slot": "2026-12-31-19",
+  "last_publish_slot": "2027-01-01-08",
   "no_photos_notified": "2026-12-23",
   "used_wikimedia": [
     "File:Vandans Lünersee Vogelperspektive W.jpg",
