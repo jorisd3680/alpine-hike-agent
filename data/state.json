@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325697,
+  "telegram_offset": 392325698,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -471,13 +471,14 @@
       "status": "pending",
       "created": "2027-01-02T08:01:55+00:00",
       "tried_pexels": [
-        "photos/gelmersee/20240708_095906.jpg"
+        "photos/gelmersee/20240708_095906.jpg",
+        "photos/gelmersee/20240708_102732.jpg"
       ],
       "failures": 0,
       "source": "own",
-      "ref": "photos/gelmersee/20240708_095906.jpg",
-      "local_image": "media/20270102-fed50b.jpg",
-      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20270102-fed50b.jpg",
+      "ref": "photos/gelmersee/20240708_102732.jpg",
+      "local_image": "media/20270102-fed50bb1.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20270102-fed50bb1.jpg",
       "credit": null,
       "caption_en": "Granite on every side, turquoise water in the middle. 💧\n\nIt's January, so this one is for your saving list. We hiked the Gelmersee in the Grimsel area of the Haslital (Bern) on 8 July 2024, and the colour of the reservoir against the grey granite rocks stayed with us. A rocky path runs along the water, and the view from the Gelmerbahn is spectacular. 🚠\n\nThe hike is moderate, and the best season is July to September. Practical tip: wear shoes with good grip for the rocky path, and check that the Gelmerbahn is running before you plan your day.\n\nWould you add this one to your summer list? Save it for when you start planning. 🏔️",
       "caption_nl": "Graniet rondom, turquoise water in het midden. 💧\n\nJanuari is ideaal om te dromen van de zomer. Wij wandelden op 8 juli 2024 bij het Gelmersee in de Grimsel-regio (Haslital, Bern). Een rotsig pad langs het water en een schitterend uitzicht vanaf de Gelmerbahn. 🚠\n\nNiveau: gemiddeld. Beste tijd: juli tot september. Tip: neem stevige schoenen mee en check vooraf of de Gelmerbahn rijdt. Bewaar deze post voor je zomerplanning!",
@@ -489,9 +490,11 @@
         "Switzerland"
       ],
       "telegram_messages": [
-        99,
-        100
-      ]
+        103,
+        104
+      ],
+      "pexels_page": null,
+      "source_page": null
     }
   },
   "used_hikes": [
@@ -526,7 +529,8 @@
     "photos/truemmelbachfaelle/20250707_110216.jpg",
     "photos/truemmelbachfaelle/20250707_113719.jpg",
     "photos/truemmelbachfaelle/20250707_114342.jpg",
-    "photos/gelmersee/20240708_095906.jpg"
+    "photos/gelmersee/20240708_095906.jpg",
+    "photos/gelmersee/20240708_102732.jpg"
   ],
   "recent_hooks": [
     "A stony ridge, a slim lake far below, and storm clouds on the horizon.",
