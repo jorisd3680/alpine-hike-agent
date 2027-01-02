@@ -464,6 +464,34 @@
       ],
       "pexels_page": null,
       "source_page": null
+    },
+    "20270102-fed50b": {
+      "id": "20270102-fed50b",
+      "hike_id": "gelmersee",
+      "status": "pending",
+      "created": "2027-01-02T08:01:55+00:00",
+      "tried_pexels": [
+        "photos/gelmersee/20240708_095906.jpg"
+      ],
+      "failures": 0,
+      "source": "own",
+      "ref": "photos/gelmersee/20240708_095906.jpg",
+      "local_image": "media/20270102-fed50b.jpg",
+      "image_url": "https://raw.githubusercontent.com/jorisd3680/alpine-hike-agent/main/media/20270102-fed50b.jpg",
+      "credit": null,
+      "caption_en": "Granite on every side, turquoise water in the middle. 💧\n\nIt's January, so this one is for your saving list. We hiked the Gelmersee in the Grimsel area of the Haslital (Bern) on 8 July 2024, and the colour of the reservoir against the grey granite rocks stayed with us. A rocky path runs along the water, and the view from the Gelmerbahn is spectacular. 🚠\n\nThe hike is moderate, and the best season is July to September. Practical tip: wear shoes with good grip for the rocky path, and check that the Gelmerbahn is running before you plan your day.\n\nWould you add this one to your summer list? Save it for when you start planning. 🏔️",
+      "caption_nl": "Graniet rondom, turquoise water in het midden. 💧\n\nJanuari is ideaal om te dromen van de zomer. Wij wandelden op 8 juli 2024 bij het Gelmersee in de Grimsel-regio (Haslital, Bern). Een rotsig pad langs het water en een schitterend uitzicht vanaf de Gelmerbahn. 🚠\n\nNiveau: gemiddeld. Beste tijd: juli tot september. Tip: neem stevige schoenen mee en check vooraf of de Gelmerbahn rijdt. Bewaar deze post voor je zomerplanning!",
+      "hashtags": [
+        "hiking",
+        "Gelmersee",
+        "Grimsel",
+        "Haslital",
+        "Switzerland"
+      ],
+      "telegram_messages": [
+        99,
+        100
+      ]
     }
   },
   "used_hikes": [
@@ -480,7 +508,8 @@
     "holzgau-hangbrug",
     "seelisberg-vierwoudstedenmeer",
     "sustenpass",
-    "truemmelbachfaelle"
+    "truemmelbachfaelle",
+    "gelmersee"
   ],
   "used_pexels_ids": [],
   "used_own_photos": [
@@ -496,10 +525,10 @@
     "photos/sustenpass/20250709_160553.jpg",
     "photos/truemmelbachfaelle/20250707_110216.jpg",
     "photos/truemmelbachfaelle/20250707_113719.jpg",
-    "photos/truemmelbachfaelle/20250707_114342.jpg"
+    "photos/truemmelbachfaelle/20250707_114342.jpg",
+    "photos/gelmersee/20240708_095906.jpg"
   ],
   "recent_hooks": [
-    "A wild gorge, a roaring waterfall and a mirror-like reservoir, all in one hike. 💧",
     "A stony ridge, a slim lake far below, and storm clouds on the horizon.",
     "A turquoise lake, snowy peaks and a trail that's all yours. 🏔️",
     "Ready to cross a bridge hanging high above a gorge? 🌉",
@@ -508,7 +537,8 @@
     "Tyrol has a waterfall that was made on purpose. 💧",
     "Take the little red cable railway up, and the views start right away. 🚠",
     "A winding pass road, a glacier tongue and grey rock dusted with snow. 🏔️",
-    "Ten glacier waterfalls, and you walk right inside the mountain. 💧"
+    "Ten glacier waterfalls, and you walk right inside the mountain. 💧",
+    "Granite on every side, turquoise water in the middle. 💧"
   ],
   "last_publish_slot": "2027-01-02-08",
   "no_photos_notified": "2026-12-23",
@@ -527,5 +557,5 @@
     "velariomusic-relaxing-582876.mp3",
     "andriig-nature-nature-music-507181.mp3"
   ],
-  "drafts_made": 11
+  "drafts_made": 12
 }
