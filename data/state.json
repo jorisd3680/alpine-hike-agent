@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 392325699,
+  "telegram_offset": 392325700,
   "drafts": {
     "20261223-c3a822": {
       "id": "20261223-c3a822",
@@ -468,7 +468,7 @@
     "20270102-fed50b": {
       "id": "20270102-fed50b",
       "hike_id": "gelmersee",
-      "status": "pending",
+      "status": "approved",
       "created": "2027-01-02T08:01:55+00:00",
       "tried_pexels": [
         "photos/gelmersee/20240708_095906.jpg",
